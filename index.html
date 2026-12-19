@@ -26,11 +26,11 @@
           colors: {
             paper: '#F6F6F3',
             paperAlt: '#EBEBE6',
-            ink: '#111113',
-            muted: '#6B6B70',
+            ink: '#111112',
+            muted: '#6B6B68',
             hairline: '#E2E2DE',
             obsidian: '#0D0D0F',
-            obsidianAlt: '#151518',
+            obsidianAlt: '#141417',
             obsidianInk: '#F3F3EF',
             obsidianMuted: '#9A9A9E',
             obsidianLine: '#26262A',
@@ -42,14 +42,47 @@
   </script>
 
   <style>
+    /* =========================================================
+       [폰트 크기 중앙 제어 패널]
+       아래 숫자(px / clamp)만 수정하면 페이지 전체의 해당 영역 글자 크기가
+       한 번에 바뀝니다. 원하는 크기로 자유롭게 조절해 보세요.
+       ========================================================= */
     :root {
+      /* 컬러 토큰 */
       --paper: #F6F6F3;
-      --ink: #111113;
-      --muted: #6B6B70;
+      --ink: #111112;
+      --muted: #6B6B68;
       --hairline: #E2E2DE;
       --obsidian: #0D0D0F;
+      --obsidian-alt: #141417;
       --obsidian-line: #26262A;
       --cobalt: #1A4BFF;
+
+      /* 1. 상단 고정 바 & 표지(Cover) */
+      --fs-topbar: 11px;                            /* 상단 고정 플레이어 바 */
+      --fs-hero-substrip: 11px;                     /* 표지 최상단 3칸 메타 띠 */
+      --fs-hero-eyebrow: 11px;                      /* 표지 좌측 상단 모노 라벨 */
+      --fs-hero-title: clamp(46px, 6vw, 76px);      /* 표지 메인 타이틀 (From Playlist to Portfolio.) */
+      --fs-hero-desc: 16px;                         /* 표지 한 줄 소개 */
+      --fs-grid-num: 10px;                          /* 표지 3x3 그리드 번호·수치 */
+      --fs-grid-cat: 10px;                          /* 표지 3x3 그리드 카테고리 */
+      --fs-grid-title: 14px;                        /* 표지 3x3 그리드 프로젝트명 */
+
+      /* 2. 세로 트랙리스트 & 섹션 헤더 */
+      --fs-tracklist-title: 15px;                   /* 세로 트랙리스트 트랙명 */
+      --fs-tracklist-sub: 13px;                     /* 세로 트랙리스트 부제 */
+      --fs-section-title: clamp(28px, 3.2vw, 40px); /* 각 트랙 대제목 (01, 02, 03...) */
+      --fs-project-title: clamp(22px, 2.2vw, 28px); /* Track 02 내부 5개 작업물 제목 */
+      --fs-track-meta: 12px;                        /* 제목 바로 아래 장르·크레딧·툴·역량 */
+      --fs-label: 11px;                             /* 소제목 라벨 (기획 의도, 과정, 성과 등) */
+
+      /* 3. 본문, 수치(KPI), 버튼, 캡션 */
+      --fs-body: 14.5px;                            /* 일반 본문 텍스트 */
+      --fs-body-sm: 13px;                           /* 보조 설명 텍스트 */
+      --fs-kpi-num: clamp(28px, 3vw, 42px);         /* 큰 성과 숫자 (140만, 405만 등) */
+      --fs-kpi-label: 10px;                         /* 성과 숫자 위 라벨 */
+      --fs-btn: 12px;                               /* 링크 이동 버튼 텍스트 */
+      --fs-caption: 11px;                           /* 슬라이드 하단 캡션 및 카운터 */
     }
 
     * {
@@ -58,17 +91,55 @@
     }
 
     html {
+      scroll-behavior: smooth;
       background-color: var(--paper);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
+    section[id],
+    article[id],
+    footer[id],
+    #tracklist {
+      scroll-margin-top: 64px;
+    }
+
     body {
       background-color: var(--paper);
       color: var(--ink);
       overflow-x: hidden;
+      font-size: var(--fs-body);
     }
+
+    /* 상단 고정 헤더(48px)에 가려지지 않도록 앵커 스크롤 여백 확보 */
+    section[id],
+    article[id],
+    footer[id] {
+      scroll-margin-top: 48px;
+    }
+
+    /* 폰트 크기 변수 연결 클래스 */
+    .t-topbar { font-size: var(--fs-topbar); }
+    .t-hero-substrip { font-size: var(--fs-hero-substrip); }
+    .t-hero-eyebrow { font-size: var(--fs-hero-eyebrow); }
+    .t-hero-title { font-size: var(--fs-hero-title); }
+    .t-hero-desc { font-size: var(--fs-hero-desc); }
+    .t-grid-num { font-size: var(--fs-grid-num); }
+    .t-grid-cat { font-size: var(--fs-grid-cat); }
+    .t-grid-title { font-size: var(--fs-grid-title); }
+    .t-tracklist-title { font-size: var(--fs-tracklist-title); }
+    .t-tracklist-sub { font-size: var(--fs-tracklist-sub); }
+    .t-section-title { font-size: var(--fs-section-title); }
+    .t-project-title { font-size: var(--fs-project-title); }
+    .t-track-meta { font-size: var(--fs-track-meta); }
+    .t-label { font-size: var(--fs-label); }
+    .t-body { font-size: var(--fs-body); }
+    .t-body-sm { font-size: var(--fs-body-sm); }
+    .t-kpi-num { font-size: var(--fs-kpi-num); }
+    .t-kpi-label { font-size: var(--fs-kpi-label); }
+    .t-btn { font-size: var(--fs-btn); }
+    .t-caption { font-size: var(--fs-caption); }
 
     .tabular-nums {
       font-variant-numeric: tabular-nums;
@@ -87,21 +158,17 @@
 
     /* =========================================================
        EMPTY IMAGE SLOT HELPER (.img-slot)
-       사용법: .img-slot 내부에 <img src="이미지경로" alt="설명" /> 만 넣으면
-       가이드 텍스트(.slot-guide)가 자동으로 숨겨지고 이미지가 꽉 차게 들어갑니다.
+       사용법: 내부에 <img src="이미지경로.jpg" alt="설명" /> 만 넣으면
+       가이드 텍스트(.slot-guide)가 자동으로 숨겨지고 이미지가 표시됩니다.
        ========================================================= */
     .img-slot {
       position: relative;
-      background-color: #EFEFEA;
+      background-color: #EBEBE6;
       border: 1px solid #E2E2DE;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .img-slot-dark {
-      background-color: #141417;
-      border: 1px solid #26262A;
     }
     .img-slot img {
       width: 100%;
@@ -113,21 +180,24 @@
       display: none;
     }
 
-    /* Portrait Box Special Handling */
+    /* Portrait Box (00 / LINER NOTES) */
+    .portrait-slot {
+      position: relative;
+      overflow: hidden;
+    }
     .portrait-slot img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
       z-index: 10;
     }
-    .portrait-slot:has(img) .portrait-guide {
-      display: none;
+    .portrait-slot:has(img) .portrait-placeholder {
+      opacity: 0;
     }
 
-    /* Corner Registration Marks on Empty Slots */
+    /* Corner Registration Marks */
     .slot-mark {
       position: absolute;
       width: 7px;
@@ -139,16 +209,131 @@
     .slot-mark-bl { bottom: 6px; left: 6px; border-bottom: 1px solid currentColor; border-left: 1px solid currentColor; }
     .slot-mark-br { bottom: 6px; right: 6px; border-bottom: 1px solid currentColor; border-right: 1px solid currentColor; }
 
-    /* Cover 3x3 Tile Hover */
-    .cover-tile {
+    /* =========================================================
+       MULTI-IMAGE EDITORIAL CAROUSEL (.editorial-carousel)
+       TRACK 02의 5개 프로젝트 우측 슬라이드 컴포넌트
+       ========================================================= */
+    .editorial-carousel {
+      border: 1px solid var(--obsidian-line);
+      background-color: var(--obsidian-alt);
+      display: flex;
+      flex-direction: column;
+    }
+    .carousel-viewport {
       position: relative;
-      transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      min-height: 300px;
+      overflow: hidden;
+      background-color: var(--obsidian-alt);
+      touch-action: pan-y;
     }
-    .cover-tile:hover {
-      background-color: #EFEFEA;
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
-    .cover-tile:hover .tile-title {
-      color: var(--cobalt);
+    .carousel-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--obsidian-alt);
+      overflow: hidden;
+    }
+    /* 스크린샷/UI가 잘리지 않도록 contain 기본 적용 (꽉 채우려면 cover로 변경 가능) */
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: var(--obsidian-alt);
+      display: block;
+    }
+    .carousel-slide:has(img) .slot-guide {
+      display: none;
+    }
+
+    /* Viewport 좌우 엣지 '<' '>' 버튼 */
+    .carousel-edge-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(13, 13, 15, 0.82);
+      border: 1px solid #26262A;
+      color: #F3F3EF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .carousel-edge-btn:hover {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .carousel-edge-prev { left: 12px; }
+    .carousel-edge-next { right: 12px; }
+
+    /* 하단 컨트롤 바 */
+    .carousel-controls {
+      border-top: 1px solid var(--obsidian-line);
+      background-color: #0D0D0F;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .carousel-dot {
+      width: 22px;
+      height: 3px;
+      background-color: #2E2E34;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .carousel-dot:hover {
+      background-color: #6B6B72;
+    }
+    .carousel-dot.is-active {
+      background-color: var(--cobalt);
+    }
+    .carousel-bar-btn {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--obsidian-line);
+      background-color: transparent;
+      color: #F3F3EF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .carousel-bar-btn:hover {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
     }
 
     /* Tracklist Row Hover */
@@ -173,13 +358,16 @@
     .track-row:hover {
       background-color: #EFEFEA;
     }
-    .track-row:hover .track-arrow {
-      transform: translateX(3px);
-      color: var(--cobalt);
+
+    /* Hero 3x3 Grid Tile Hover */
+    .hero-tile {
+      transition: background-color 0.2s ease;
     }
-    .track-arrow {
-      display: inline-block;
-      transition: transform 0.2s ease, color 0.2s ease;
+    .hero-tile:hover {
+      background-color: #EFEFEA;
+    }
+    .hero-tile:hover .tile-title {
+      color: var(--cobalt);
     }
 
     /* Archive Card Hover */
@@ -197,188 +385,186 @@
       display: inline-block;
       transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
     }
+
+    /* Hide Scrollbar Utility */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="selection:bg-cobalt selection:text-white">
 
   <!-- =========================================================
-       1. TOP STICKY MINIMAL PLAYER BAR (44px + 2px COBALT BAR)
+       TOP MINIMAL STICKY PLAYER BAR + 2px COBALT SCRUBBER
        ========================================================= -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-paper/95 backdrop-blur-sm border-b border-hairline">
-    <div class="h-[44px] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-      <!-- Left: Archive Code -->
-      <a href="#hero" class="font-mono text-[11px] font-medium tracking-[0.12em] uppercase text-ink hover:text-cobalt transition-colors shrink-0">
+  <header class="fixed top-0 inset-x-0 z-[1000] bg-paper/95 backdrop-blur-sm border-b border-hairline">
+    <div class="h-[46px] px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-4">
+      <!-- Left -->
+      <a href="#hero" class="font-mono t-topbar font-medium tracking-[0.12em] uppercase text-ink hover:text-cobalt transition-colors shrink-0">
         ARCHIVE / MV-2026
       </a>
 
-      <!-- Center: Active Track + Divider + Live Timecode -->
-      <div class="hidden md:flex items-center gap-3 font-mono text-[11px] tracking-[0.08em] uppercase text-ink truncate">
-        <span id="top-now-playing" class="truncate">FROM PLAYLIST TO PORTFOLIO</span>
+      <!-- Center: Active Track + Live Timecode -->
+      <div class="hidden md:flex items-center gap-3 font-mono t-topbar tracking-[0.08em] uppercase text-muted truncate">
+        <span id="top-now-playing" class="text-ink font-medium truncate">00 — FROM PLAYLIST TO PORTFOLIO</span>
         <span class="text-hairline">|</span>
-        <span class="tabular-nums text-muted shrink-0">
+        <span class="tabular-nums shrink-0">
           <span id="live-timecode" class="text-cobalt font-semibold">00:00</span> / 11:08
         </span>
       </div>
 
-      <!-- Right: Crisp Rectangular Bordered TRACKLIST [08] Button -->
-      <a href="#tracklist" class="font-mono text-[11px] font-medium tracking-[0.1em] uppercase px-3 py-1.5 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors shrink-0">
-        TRACKLIST [08]
-      </a>
+      <!-- Right: Native Anchor Jump Link to #tracklist -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="md:hidden font-mono t-topbar tabular-nums text-muted">
+          <span id="live-timecode-mobile" class="text-cobalt font-semibold">00:00</span>/11:08
+        </span>
+        <a href="#tracklist" id="btn-tracklist-jump" class="nav-tracklist-btn font-mono t-topbar font-semibold tracking-[0.1em] uppercase px-3 py-1.5 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer pointer-events-auto inline-block">
+          TRACKLIST [08]
+        </a>
+      </div>
     </div>
 
-    <!-- Bottom Edge: 2px Cobalt Scroll Progress Bar -->
-    <div id="scrubber-track" class="w-full h-[2px] bg-hairline cursor-pointer" title="클릭하여 위치 이동">
-      <div id="scrubber-fill" class="h-full bg-cobalt w-0 transition-[width] duration-75"></div>
+    <!-- Bottom Edge: 2px Cobalt Blue Scroll Progress Bar (pointer-events-none to prevent click blocking) -->
+    <div id="scrubber-track" class="w-full h-[2px] bg-hairline pointer-events-none">
+      <div id="scrubber-fill" class="h-full bg-cobalt w-0 transition-[width] duration-75 pointer-events-none"></div>
     </div>
   </header>
 
-  <main class="pt-[46px]">
+  <main class="pt-12">
 
     <!-- =========================================================
-         2. COVER / HERO SECTION (MATCHING ATTACHED SCREENSHOT)
+         B. COVER / HERO SECTION (EXACT 2-COLUMN + 3x3 GRID)
          ========================================================= -->
     <section id="hero" data-track-label="00 — FROM PLAYLIST TO PORTFOLIO" class="border-b border-hairline">
-      <!-- Slim 3-Column Metadata Strip -->
-      <div class="grid grid-cols-3 border-b border-hairline font-mono text-[10px] sm:text-[11px] tracking-[0.12em] uppercase text-muted">
-        <div class="px-4 sm:px-6 lg:px-8 py-2.5 border-r border-hairline">EDITION 2026</div>
-        <div class="px-4 sm:px-6 lg:px-8 py-2.5 border-r border-hairline text-center text-ink font-medium truncate">FOR MORE VISION — FAN MARKETING</div>
-        <div class="px-4 sm:px-6 lg:px-8 py-2.5 text-right tabular-nums">RUNTIME 11:08</div>
+      <!-- Top 3-Cell Sub-Strip -->
+      <div class="grid grid-cols-3 border-b border-hairline font-mono t-hero-substrip tracking-[0.12em] uppercase text-muted">
+        <div class="px-4 sm:px-6 lg:px-10 py-3 border-r border-hairline"> </div>
+        <div class="px-4 sm:px-6 lg:px-10 py-3 border-r border-hairline text-center text-ink font-semibold">FOR MORE VISION — FAN MARKETING</div>
+        <div class="px-4 sm:px-6 lg:px-10 py-3 text-right tabular-nums">RUNTIME 11:08</div>
       </div>
 
-      <!-- 2-Column Split (Left ~48% Typography / Right ~52% 3x3 Grid) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[calc(100vh-88px)]">
-        <!-- LEFT COLUMN -->
-        <div class="lg:col-span-6 xl:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-hairline">
-          <div class="my-auto py-8 space-y-6">
-            <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-cobalt font-medium">
+      <!-- Main 2-Column Split: Left Editorial Title / Right 3x3 Archive Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Column -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 xl:p-16 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between min-h-[420px] lg:min-h-[620px]">
+          <div class="space-y-7 my-auto py-8">
+            <div class="font-mono t-hero-eyebrow tracking-[0.14em] uppercase text-cobalt font-semibold">
               00:00
             </div>
 
-            <h1 class="text-5xl sm:text-6xl xl:text-[74px] font-bold tracking-[-0.04em] leading-[1.03] text-ink">
-              <span class="block">From Playlist</span>
-              <span class="block">to <span class="font-serif italic font-normal tracking-[-0.01em]">Portfolio.</span></span>
+            <h1 class="t-hero-title font-bold tracking-[-0.04em] leading-[1.03] text-ink">
+              From Playlist<br />
+              to <span class="font-serif italic font-normal tracking-[-0.01em]">Portfolio.</span>
             </h1>
 
-            <p class="text-sm sm:text-base text-muted leading-relaxed max-w-md pt-2">
-              <strong class="font-semibold text-ink">― “ 마음을 잇는 오작교, 팬덤의 언어와 콘텐츠로 소통합니다.”</strong>
+            <p class="t-hero-desc text-muted leading-relaxed max-w-md pt-1">
+              <strong class="text-ink font-semibold">“마음을 잇는 오작교, 팬덤의 언어와 콘텐츠로 소통합니다.” </strong>
             </p>
           </div>
 
-          <!-- Subtle Bottom Hairline Divider -->
+          <!-- Clean Bottom Hairline Only -->
           <div class="border-t border-hairline pt-4"></div>
         </div>
 
-        <!-- RIGHT COLUMN: Full-Bleed 3x3 Square Grid -->
-        <div class="lg:col-span-6 xl:col-span-6 grid grid-cols-3 bg-hairline gap-[1px]">
-          <!-- Tile 01 -->
-          <a href="#proj-01" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">01</span>
-              <span class="text-cobalt font-semibold tabular-nums">바이럴 트윗 조회수 405만</span>
+        <!-- Right Column: 3x3 Archive Grid (9 Square Tiles) -->
+        <div class="lg:col-span-6 grid grid-cols-3 border-collapse">
+          <!-- 01 -->
+          <a href="#t2-p1" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>01</span><span class="text-cobalt font-semibold">X 실시간트렌드 1-3위</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">INTERACTIVE</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">역(逆) 영통 팬싸<br />시뮬레이터</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">PROMOTION</div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시 팬미팅<br />가상 프로모션</div>
             </div>
           </a>
 
-          <!-- Tile 02 -->
-          <a href="#track-03" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">02</span>
-              <span class="text-muted tabular-nums">사연 약 2,000건 수집</span>
+          <!-- 02 -->
+          <a href="#t2-p2" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>02</span><span>HIGH CUT</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">COMMUNITY</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">FAN:LOG<br />팬 인터뷰&아카이빙</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">대형 매거진 소개</div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">5세대 남돌 ver<br />미니홈피 구현/div>
             </div>
           </a>
 
-          <!-- Tile 03 -->
-          <a href="#proj-02" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">03</span>
-              <span class="text-muted tabular-nums">X 실시간 트렌드 1위</span>
+          <!-- 03 -->
+          <a href="#t2-p3" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>03</span><span class="text-cobalt font-semibold">바이럴 트윗 조회수 405만</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">PROMOTION</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">엔시티위시 팬미팅<br />가상 프로모션</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">INTERACTIVE</div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">역(逆) 영통 팬싸<br />시뮬레이터</div>
             </div>
           </a>
 
-          <!-- Tile 04 -->
-          <a href="#proj-03" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">04</span>
-              <span class="text-muted">대형 매거진 소개</span>
+          <!-- 04 -->
+          <a href="#track-03" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>04</span><span>사연 약 2,000건 수집</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">Y2K UX</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">5세대 남돌 ver.<br />미니홈피 구현</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">COMMUNITY</div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">FAN:LOG<br />팬 인터뷰&아카이빙</div>
             </div>
           </a>
 
-          <!-- Tile 05 (CENTER DARK OBSIDIAN TILE) -->
-          <div class="bg-obsidian text-obsidianInk aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[9px] sm:text-[10px] tracking-[0.1em] text-obsidianMuted">
-              <span>CAT.05</span>
-              <span>MV</span>
+          <!-- 05: Center Dark Obsidian Tile -->
+          <div class="aspect-square p-3.5 sm:p-5 border-r border-b border-obsidianLine bg-obsidian text-obsidianInk flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-obsidianMuted">
+              <span>CAT.05</span><span>MV</span>
             </div>
-            <div class="text-center">
-              <div class="text-sm sm:text-lg xl:text-xl font-bold tracking-[0.22em] leading-relaxed text-white">
-                MORE<br />VISION
-              </div>
+            <div class="text-center font-bold tracking-[0.14em] text-base sm:text-xl leading-tight">
+              MORE<br />VISION
             </div>
-            <div class="text-center font-mono text-[8px] sm:text-[9px] tracking-[0.14em] uppercase text-obsidianMuted">
-              FAN MARKETING / 2026
+            <div class="text-center font-mono t-grid-num tracking-[0.12em] uppercase text-obsidianMuted">
+              FAN MARKETING
             </div>
           </div>
 
-          <!-- Tile 06 -->
-          <a href="#proj-04" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">06</span>
-              <span class="text-muted tabular-nums">조회수 36만</span>
+          <!-- 06 -->
+          <a href="#t2-p4" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>06</span><span>조회수 36만</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">IP MD</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">엔시티 위시<br />가상 틴트 MD 기획</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">IP MD</div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시<br />가상 MD 기획</div>
             </div>
           </a>
 
-          <!-- Tile 07 -->
-          <a href="#proj-05" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">07</span>
-              <span class="text-muted tabular-nums">조회수 53.2만</span>
+          <!-- 07 -->
+          <a href="#t2-p5" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>07</span><span>조회수 53만</span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">COLLAB UX</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">듀오링고 × K-POP<br />콜라보 기획</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">듀오링고 × K-POP<br />콜라보 기획</div>
             </div>
           </a>
 
-          <!-- Tile 08 -->
-          <a href="#track-04" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">08</span>
-              <span class="text-muted tabular-nums">조회수 23.8만</span>
+          <!-- 08 -->
+          <a href="#track-04" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>08</span><span> </span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">REELS / MEME</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">집중력 테스트<br />릴스</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">트렌드&밈 활용<br />콘텐츠 제작</div>
             </div>
           </a>
 
-          <!-- Tile 09 -->
-          <a href="#track-01" class="cover-tile bg-paper aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-start justify-between font-mono text-[10px] tracking-[0.06em]">
-              <span class="text-muted">09</span>
-              <span class="text-muted tabular-nums">최고 조회수 140만</span>
+          <!-- 09 -->
+          <a href="#track-01" class="hero-tile aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+              <span>09</span><span> </span>
             </div>
             <div>
-              <div class="font-mono text-[9px] sm:text-[10px] tracking-[0.1em] uppercase text-muted mb-1">CHANNEL</div>
-              <div class="tile-title text-xs sm:text-sm font-bold text-ink leading-snug transition-colors">인스타그램 K-POP<br />채널 운영</div>
+              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
+              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">K-POP&트렌드<br />카드뉴스 제작<br /></div>
             </div>
           </a>
         </div>
@@ -386,200 +572,182 @@
     </section>
 
     <!-- =========================================================
-         3. VERTICAL FULL TRACKLIST (DIRECTLY ABOVE 00 / LINER NOTES)
+         C. VERTICAL FULL TRACKLIST (RIGHT ABOVE 00 / LINER NOTES)
          ========================================================= -->
-    <section id="tracklist" data-track-label="INDEX — FULL TRACKLIST" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-4 border-b border-hairline flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase">
-        <span class="text-ink font-semibold">TRACKLIST — FULL INDEX</span>
-        <span class="text-muted">CLICK TO JUMP TO TRACK</span>
+    <section id="tracklist" data-track-label="INDEX — COMPLETE TRACKLIST" class="border-b border-hairline">
+      <div class="px-6 sm:px-10 lg:px-14 py-7 border-b border-hairline flex flex-wrap items-end justify-between gap-2 reveal">
+        <div>
+          <div class="font-mono t-label tracking-[0.14em] uppercase text-cobalt font-semibold mb-1">
+            INDEX · COMPLETE TRACKLIST
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-ink">
+            Tracklist <span class="font-serif italic font-normal text-muted">Click to Jump</span>
+          </h2>
+        </div>
+        <div class="font-mono t-label tracking-[0.1em] uppercase text-muted tabular-nums">
+          08 TRACKS · 11:08
+        </div>
       </div>
 
-      <nav aria-label="Portfolio Tracklist" class="divide-y divide-hairline">
+      <nav aria-label="Full Portfolio Tracklist" class="divide-y divide-hairline reveal">
         <a href="#liner-notes" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">00</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Liner Notes <span class="font-normal text-muted ml-1">— Artist Profile & Competencies</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Profile & Specs</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">01:00 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">00</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Liner Notes</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">Artist Profile & SKILLS</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">01:00 →</span>
         </a>
-
         <a href="#track-01" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">01</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Love to Work <span class="font-normal text-muted ml-1">— 인스타그램 K-POP 채널 운영</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Social Media & Contents</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">02:00 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">01</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Intro: Love to Work</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">K-POP 인스타그램 채널 운영</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">03:00 →</span>
         </a>
-
         <a href="#track-02" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">02</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">상상은 현실이 돼 <span class="font-normal text-muted ml-1">— 인터랙티브 & IP 확장 프로젝트 (5 Works)</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Interactive & IP Expansion</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">04:00 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">02</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">상상은 현실이 돼</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">AI 활용 인터랙티브 콘텐츠 제작 및 확산</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">04:30 →</span>
         </a>
-
         <a href="#track-03" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">03</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">우리의 마음은 닮아있다 <span class="font-normal text-muted ml-1">— 팬로그(FAN:L♡G) 아카이빙</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Fan Insight & Community</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">07:00 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">03</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">우리의 마음은 닮아있다</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">팬로그(FAN:L♡G) 인터뷰 및 아카이빙 프로젝트</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">07:00 →</span>
         </a>
-
         <a href="#track-04" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">04</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Bonus Track: 밈을 요리하는 법 <span class="font-normal text-muted ml-1">— 트렌드 숏폼 & 참여형 에딧</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Creative & Edit</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">08:30 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">04</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Bonus Track: 밈을 요리하는 법</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">트렌드&밈 활용 릴스 · 피드 콘텐츠 제작</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">08:30 →</span>
         </a>
-
         <a href="#track-05" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">05</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Chemistry <span class="font-normal text-muted ml-1">— B2B 협업 & 글로벌 팬덤 커뮤니케이션</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Collaboration & Global</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">09:30 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">05</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Chem¡stry</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">B2B 협업 · 글로벌 커뮤니케이션</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">09:30 →</span>
         </a>
-
-        <a href="#track-06" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">06</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Hidden Track: Off the Record <span class="font-normal text-muted ml-1">— 현장 운영 & 데이터 관리</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">On-site & Data Ops</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">10:15 <span class="track-arrow ml-1">→</span></span>
+        <a href="#hidden-track" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">HT</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Off the Record</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">현장 대응력 · 데이터 관리</span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">10:30 →</span>
         </a>
-
         <a href="#outro" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">OUTRO</span>
-          <span class="col-span-8 sm:col-span-6 text-sm font-bold text-ink">Next Stage: MORE VISION <span class="font-normal text-muted ml-1">— 지원 포부</span></span>
-          <span class="hidden sm:block sm:col-span-3 font-mono text-[11px] text-muted uppercase">Vision & Execution</span>
-          <span class="col-span-2 font-mono text-xs text-muted tabular-nums text-right">11:08 <span class="track-arrow ml-1">→</span></span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">OUTRO</span>
+          <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Next Stage: MORE VISION</span>
+          <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">Vision/span>
+          <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">11:08 →</span>
         </a>
       </nav>
     </section>
 
     <!-- =========================================================
-         4. 00 / LINER NOTES (MATCHING ATTACHED SCREENSHOT)
+         D. 00 / LINER NOTES (EXACT 2-COLUMN EDITORIAL LAYOUT)
          ========================================================= -->
     <section id="liner-notes" data-track-label="00 — LINER NOTES" class="border-b border-hairline">
       <div class="grid grid-cols-1 lg:grid-cols-12 reveal">
-        <!-- LEFT COLUMN (~34% -> 4/12 cols) -->
-        <div class="lg:col-span-4 p-8 sm:p-12 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between space-y-10">
-          <div class="space-y-8">
-            <!-- Top Row: 00 / LINER NOTES & 01:00 -->
-            <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+        <!-- Left Column: Portrait Box + Identity + Links -->
+        <div class="lg:col-span-4 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between space-y-8">
+          <div class="space-y-6">
+            <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
               <span>00 / LINER NOTES</span>
               <span class="tabular-nums">01:00</span>
             </div>
 
-            <!-- Framed Portrait Box (1px solid #111113) -->
-            <!-- 사용법: 아래 portrait-slot 내부에 <img src="프로필사진.jpg" alt="이윤지 프로필" /> 를 넣으면 자동 채움 -->
-            <div class="portrait-slot relative border border-ink aspect-[3/4] w-full max-w-[280px] p-4 flex flex-col justify-between bg-paper overflow-hidden">
-              <div class="portrait-guide flex items-center justify-between font-mono text-[10px] tracking-[0.1em] uppercase text-muted">
-                <span>PORTRAIT</span>
-                <span>01/01</span>
+            <!-- Portrait Box: 내부에 <img src="프로필사진.jpg" alt="이윤지" /> 를 넣으면 LYJ 플레이스홀더가 자동 숨김 -->
+            <div class="portrait-slot border border-ink bg-paper aspect-[3/4] max-w-[260px] p-4 flex flex-col justify-between">
+              <div class="portrait-placeholder flex items-center justify-between font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
+                <span> /span>
+                <span> </span>
               </div>
-
-              <div class="portrait-guide text-center my-auto py-8">
-                <div class="font-serif italic text-5xl text-ink tracking-tight">LYJ</div>
+              <div class="portrait-placeholder text-center my-auto">
+                <div class="font-serif italic text-5xl text-ink">LYJ</div>
                 <div class="font-mono text-[10px] tracking-[0.14em] uppercase text-muted mt-2">IMAGE PLACEHOLDER</div>
               </div>
-
-              <div class="portrait-guide flex items-center justify-between font-mono text-[10px] tracking-[0.1em] uppercase text-muted border-t border-hairline pt-3">
-                <span>SEOUL / KR</span>
-                <span>2026</span>
+              <div class="portrait-placeholder flex items-center justify-between font-mono text-[10px] tracking-[0.12em] uppercase text-muted border-t border-hairline pt-2.5">
+                <span> </span>
+                <span> </span>
               </div>
             </div>
 
-            <!-- Name & Links -->
-            <div class="space-y-4">
-              <div>
-                <h2 class="text-2xl font-bold tracking-[-0.02em] text-ink">이윤지</h2>
-                <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-muted mt-1">LEE YOONJI — FAN MARKETING</div>
-              </div>
+            <div class="space-y-1 pt-2">
+              <h2 class="text-2xl font-bold tracking-[-0.02em] text-ink">이윤지</h2>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-muted">LEE YUNJI — FAN MARKETING</div>
+            </div>
 
-              <div class="flex flex-wrap items-center gap-5 font-mono text-[11px] font-semibold tracking-[0.1em] uppercase text-ink pt-1">
-                <button onclick="copyEmail()" class="hover:text-cobalt transition-colors">EMAIL ↗</button>
-                <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors">INSTAGRAM ↗</a>
-                <a href="#GITHUB_URL" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors">GITHUB ↗</a>
-              </div>
+            <div class="flex flex-wrap gap-5 font-mono t-label font-semibold tracking-[0.1em] uppercase text-ink pt-1">
+              <button onclick="copyEmail()" type="button" class="hover:text-cobalt transition-colors">EMAIL ↗</button>
+              <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition-colors">INSTAGRAM ↗</a>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN (~66% -> 8/12 cols) -->
-        <div class="lg:col-span-8 p-8 sm:p-12 lg:px-14 space-y-12">
-          <!-- Block 1: CORE COMPETENCIES -->
+        <!-- Right Column: CORE COMPETENCIES + CREDITS & SPECIFICATIONS -->
+        <div class="lg:col-span-8 p-6 sm:p-10 lg:p-14 space-y-12">
+          <!-- Core Competencies -->
           <div class="space-y-4">
-            <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">CORE COMPETENCIES</div>
-            <ol class="divide-y divide-hairline border-y border-hairline text-sm">
-              <li class="py-4 grid grid-cols-12 gap-3 items-baseline">
-                <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">01</span>
-                <span class="col-span-10 sm:col-span-11 text-ink leading-relaxed">
-                  K-POP 팬덤 문화에 대한 깊은 이해를 바탕으로 <strong class="font-semibold">팬덤 언어 기반 콘텐츠 기획 및 커뮤니케이션</strong>을 설계합니다.
-                </span>
+            <div class="font-mono t-label tracking-[0.14em] uppercase text-muted">CORE COMPETENCIES</div>
+            <ol class="divide-y divide-hairline border-y border-hairline t-body">
+              <li class="py-4 grid grid-cols-12 gap-3">
+                <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold pt-0.5">01</span>
+                <span class="col-span-10 sm:col-span-11 text-ink">K-POP 문화에 대한 높은 애정과 이해를 바탕으로<strong class="font-semibold">팬덤 언어 기반 콘텐츠 기획 및 커뮤니케이션</strong>을 설계합니다.</span>
               </li>
-              <li class="py-4 grid grid-cols-12 gap-3 items-baseline">
-                <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">02</span>
-                <span class="col-span-10 sm:col-span-11 text-ink leading-relaxed">
-                  사소한 디테일과 업로드 일정을 끝까지 챙기는 <strong class="font-semibold">꼼꼼한 검수 및 운영 실행력</strong>으로 결과물의 완성도를 지켜냅니다.
-                </span>
+              <li class="py-4 grid grid-cols-12 gap-3">
+                <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold pt-0.5">02</span>
+                <span class="col-span-10 sm:col-span-11 text-ink">사소한 디테일까지 놓치지 않는 <strong class="font-semibold">꼼꼼한</strong>으로 결과물의 완성도를 지켜냅니다.</span>
               </li>
-              <li class="py-4 grid grid-cols-12 gap-3 items-baseline">
-                <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">03</span>
-                <span class="col-span-10 sm:col-span-11 text-ink leading-relaxed">
-                  기획에 머무르지 않고 AI(바이브 코딩)와 디자인 툴로 <strong class="font-semibold">아이디어를 웹·콘텐츠로 즉각 구현하는 추진력</strong>을 갖추고 있습니다.
-                </span>
+              <li class="py-4 grid grid-cols-12 gap-3">
+                <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold pt-0.5">03</span>
+                <span class="col-span-10 sm:col-span-11 text-ink">기획에 머무르지 않고 AI와 디자인 툴로 <strong class="font-semibold">아이디어를 즉각 구현하는 실행력</strong>을 갖추고 있습니다.</span>
               </li>
-              <li class="py-4 grid grid-cols-12 gap-3 items-baseline">
-                <span class="col-span-2 sm:col-span-1 font-mono text-xs text-cobalt font-semibold">04</span>
-                <span class="col-span-10 sm:col-span-11 text-ink leading-relaxed">
-                  영어·스페인어·일본어 역량을 기반으로 <strong class="font-semibold">국내외 SNS 및 팬 커뮤니티의 실시간 트렌드와 이슈를 모니터링</strong>합니다.
-                </span>
+              <li class="py-4 grid grid-cols-12 gap-3">
+                <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold pt-0.5">04</span>
+                <span class="col-span-10 sm:col-span-11 text-ink">영어·스페인어·일본어 역량을 기반으로 <strong class="font-semibold">국내외 SNS 및 커뮤니티의 트렌드와 이슈를 모니터링</strong>합니다.</span>
               </li>
             </ol>
           </div>
 
-          <!-- Block 2: CREDITS & SPECIFICATIONS -->
+          <!-- Credits & Specifications -->
           <div class="space-y-4">
-            <div class="font-mono text-[11px] tracking-[0.14em] uppercase text-muted">CREDITS & SPECIFICATIONS</div>
-            <dl class="divide-y divide-hairline border-y border-hairline text-sm">
+            <div class="font-mono t-label tracking-[0.14em] uppercase text-muted">CREDITS & SPECIFICATIONS</div>
+            <dl class="divide-y divide-hairline border-y border-hairline t-body">
               <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <dt class="sm:col-span-3 font-mono text-[11px] tracking-[0.1em] uppercase text-muted pt-0.5">EDUCATION</dt>
+                <dt class="sm:col-span-3 font-mono t-label tracking-[0.1em] uppercase text-muted pt-0.5">EDUCATION</dt>
                 <dd class="sm:col-span-9 text-ink">한국외국어대학교 스페인어과 · 경영학과 이중전공</dd>
               </div>
-
               <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <dt class="sm:col-span-3 font-mono text-[11px] tracking-[0.1em] uppercase text-muted pt-0.5">LANGUAGES</dt>
-                <dd class="sm:col-span-9 text-ink space-y-1 leading-relaxed">
+                <dt class="sm:col-span-3 font-mono t-label tracking-[0.1em] uppercase text-muted pt-0.5">LANGUAGES</dt>
+                <dd class="sm:col-span-9 text-ink space-y-1">
                   <div>영어 — TOEIC 900 · TOEIC Speaking AL</div>
-                  <div>스페인어 — FLEX (읽기/듣기/말하기/쓰기) 901점 · 스페인 어학연수</div>
-                  <div>일본어 — 회화 가능</div>
+                  <div>스페인어 — FLEX 901점 · 현지 어학연수</div>
+                  <div>일본어 — 일상 회화 가능</div>
                 </dd>
               </div>
-
               <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <dt class="sm:col-span-3 font-mono text-[11px] tracking-[0.1em] uppercase text-muted pt-0.5">CERTIFICATIONS</dt>
+                <dt class="sm:col-span-3 font-mono t-label tracking-[0.1em] uppercase text-muted pt-0.5">CERTIFICATIONS</dt>
                 <dd class="sm:col-span-9 text-ink">Google Analytics · 컴퓨터활용능력 2급 · 전산세무 2급 · 전산회계 1급 · 재경관리사</dd>
               </div>
-
               <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <dt class="sm:col-span-3 font-mono text-[11px] tracking-[0.1em] uppercase text-muted pt-0.5">EXPERIENCE</dt>
-                <dd class="sm:col-span-9 text-ink space-y-2">
+                <dt class="sm:col-span-3 font-mono t-label tracking-[0.1em] uppercase text-muted pt-0.5">EXPERIENCE</dt>
+                <dd class="sm:col-span-9 text-ink space-y-1.5">
                   <div class="flex flex-wrap justify-between gap-2">
                     <span class="font-semibold">인스타그램 K-POP 채널 단독 운영 (팔로워 1.9만)</span>
-                    <span class="font-mono text-[11px] text-muted tabular-nums">2025.10 – PRESENT</span>
+                    <span class="font-mono t-label text-muted tabular-nums">2025.10 – PRESENT</span>
                   </div>
                   <div class="flex flex-wrap justify-between gap-2">
-                    <span>한국외대 스페인·중남미지역학회 총무 (예산 관리)</span>
-                    <span class="font-mono text-[11px] text-muted tabular-nums">2022.03 – 2023.01</span>
+                    <span>한국외대 스페인·중남미지역학회 총무 및 부회장</span>
+                    <span class="font-mono t-label text-muted tabular-nums">2022.03 – 2023.01</span>
                   </div>
                   <div class="flex flex-wrap justify-between gap-2">
-                    <span>카페 매니지먼트 · 근무 1개월 만 정직원 제안 (재고·발주·마감)</span>
-                    <span class="font-mono text-[11px] text-muted uppercase">ON-SITE</span>
+                    <span>카페 매니지먼트 · 근무 1개월 만 정직원 제안</span>
+                    <span class="font-mono t-label text-muted tabular-nums">2023.02 - 2024.01</span>
                   </div>
                 </dd>
               </div>
-
               <div class="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <dt class="sm:col-span-3 font-mono text-[11px] tracking-[0.1em] uppercase text-muted pt-0.5">TOOLS</dt>
-                <dd class="sm:col-span-9 font-mono text-xs text-ink leading-relaxed">
-                  Photoshop · Figma · Premiere Pro · CapCut / VLLO · Excel / Google Sheets · Notion · Generative AI (Vibe Coding)
+                <dt class="sm:col-span-3 font-mono t-label tracking-[0.1em] uppercase text-muted pt-0.5">TOOLS</dt>
+                <dd class="sm:col-span-9 text-ink leading-relaxed">
+                  Photoshop · Figma · Premiere Pro · CapCut / VLLO · Excel / Google Sheets · Notion · Generative AI (Vibe Coding) · GitHub Pages
                 </dd>
               </div>
             </dl>
@@ -589,215 +757,163 @@
     </section>
 
     <!-- =========================================================
-         5. TRACK 01 — LOVE TO WORK (LIGHT #F6F6F3)
+         E. TRACK 01 — LOVE TO WORK (LIGHT #F6F6F3)
          ========================================================= -->
-    <section id="track-01" data-track-label="01 — LOVE TO WORK" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+    <section id="track-01" data-track-label="01 — LOVE TO WORK (좋아하는 마음으로부터...)" class="border-b border-hairline">
+      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
           <span class="text-cobalt font-semibold">TRACK 01</span>
-          <span class="tabular-nums">02:00</span>
+          <span class="tabular-nums">03:00</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">
-          Love to Work <span class="text-lg sm:text-xl font-normal text-muted ml-1">(좋아하는 마음으로부터...)</span>
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-ink">
+          01 / Love to Work <span class="text-lg sm:text-xl font-normal text-muted ml-1">(좋아하는 마음으로부터...)</span>
         </h2>
-        <!-- Metadata Directly Below Title -->
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted border-t border-hairline pt-3">
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">장르</strong>Social Media & Contents</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">툴</strong>Photoshop, Figma, VLLO, CapCut</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">역량</strong>트렌드 분석, 콘텐츠 큐레이션, 자료 수집, 영상 편집 및 디자인</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-muted border-t border-hairline pt-3">
+          <span><strong class="font-mono text-ink mr-1.5">장르</strong>Social Media & Contents</span>
+          <span><strong class="font-mono text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
+          <span><strong class="font-mono text-ink mr-1.5">툴</strong>Photoshop, Figma, VLLO, CapCut</span>
+          <span><strong class="font-mono text-ink mr-1.5">역량</strong>트렌드 분석, 콘텐츠 큐레이션, 자료 수집, 영상 편집 및 디자인</span>
         </div>
       </div>
 
-      <!-- 4-Column Hairline KPI Bar -->
+      <!-- KPI Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x divide-hairline border-b border-hairline reveal">
-        <div class="p-6 sm:p-8">
-          <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-2">최고 조회수</div>
-          <div class="font-mono text-3xl sm:text-4xl font-semibold text-ink tabular-nums">140<span class="font-sans text-xl font-bold ml-0.5">만</span></div>
+        <div class="p-6 sm:p-9">
+          <div class="font-mono t-kpi-label tracking-[0.12em] uppercase text-muted mb-1.5">PEAK VIEWS / 최고 조회수</div>
+          <div class="font-mono t-kpi-num font-semibold text-ink tabular-nums">140<span class="font-sans text-xl font-bold ml-1">140만</span></div>
         </div>
-        <div class="p-6 sm:p-8">
-          <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-2">개설 3개월 팔로워</div>
-          <div class="font-mono text-3xl sm:text-4xl font-semibold text-cobalt tabular-nums">1.9<span class="font-sans text-xl font-bold ml-0.5">만</span></div>
+        <div class="p-6 sm:p-9">
+          <div class="font-mono t-kpi-label tracking-[0.12em] uppercase text-muted mb-1.5">평균 참여율 (ER)</div>
+          <div class="font-mono t-kpi-num font-semibold text-ink tabular-nums">10<span class="text-xl ml-0.5">10%</span></div>
         </div>
-        <div class="p-6 sm:p-8">
-          <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-2">평균 참여율 (ER)</div>
-          <div class="font-mono text-3xl sm:text-4xl font-semibold text-ink tabular-nums">10<span class="text-xl ml-0.5">%</span></div>
+        <div class="p-6 sm:p-9">
+          <div class="font-mono t-kpi-label tracking-[0.12em] uppercase text-muted mb-1.5">3개월 달성 팔로워</div>
+          <div class="font-mono t-kpi-num font-semibold text-cobalt tabular-nums">1.9<span class="font-sans text-xl font-bold ml-1">1.9만</span></div>
         </div>
-        <div class="p-6 sm:p-8">
-          <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-muted mb-2">BRAND COLLAB</div>
-          <div class="text-sm sm:text-base font-bold text-ink leading-snug mt-2">넘버즈인 · 무신사 · 올리브영 등</div>
+        <div class="p-6 sm:p-9">
+          <div class="font-mono t-kpi-label tracking-[0.12em] uppercase text-muted mb-1.5">채널 소개</div>
+          <div class="font-mono text-lg sm:text-xl font-semibold text-ink mt-2">K-POP 아티스트 IP 및 트렌드를 활용한 큐레이션 채널</div>
         </div>
       </div>
 
-      <!-- Narrative Grid -->
+      <!-- 2-Column Narrative -->
       <div class="grid grid-cols-1 lg:grid-cols-12 border-b border-hairline reveal">
         <div class="lg:col-span-5 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-hairline space-y-6">
           <div class="space-y-2">
-            <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">초기 기획 의도</div>
-            <p class="text-sm text-ink leading-relaxed">
-              NCT WISH와 &TEAM 팬덤 특성상 일본어 학습 니즈는 높으나 관련 콘텐츠가 부족한 점에 주목했습니다. 아티스트의 실제 발화를 활용한 <strong class="font-semibold">“학습+덕질” 결합 콘텐츠</strong>(쉐도잉 숏폼, MZ 일본어, 버블 일본어 등)를 기획했습니다.
+            <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">초기 기획 의도</div>
+            <p class="t-body text-ink leading-relaxed">
+              NCT WISH와 &TEAM 팬덤 특성상 일본어 학습 니즈는 높으나 관련 콘텐츠가 부족한 점에 주목했습니다. 아티스트의 실제 발화를 활용한 <strong class="font-semibold">‘학습+덕질’ 결합 콘텐츠</strong>(쉐도잉 숏폼, MZ 일본어, 일본어 덕질용어 등)를 기획하여 팔로워를 모았습니다.
             </p>
           </div>
-          <div class="pt-2">
-            <!-- 메인 인스타그램 채널 URL을 href에 넣어주세요 -->
-            <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 font-mono text-xs font-semibold tracking-[0.06em] px-5 py-3 border border-ink bg-ink text-paper hover:bg-cobalt hover:border-cobalt transition-colors">
-              <span>인스타그램 채널 바로가기</span><span>↗</span>
-            </a>
+          <div class="space-y-2 border-t border-hairline pt-6">
+            <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">브랜드 협업 성과</div>
+            <p class="t-body text-ink leading-relaxed">
+              3개월 만에 1.9만 팔로워를 달성하였으며, 높은 인게이지먼트를 바탕으로 팬덤 플랫폼 앱 및 각종 브랜드(넘버즈인, 무신사, 올리브영 등)와 협업을 진행했습니다. 팬덤의 언어를 반영한 참여형 구조와 빠른 실행이 높은 확산으로 이어졌다고 생각합니다.</p>
           </div>
         </div>
 
         <div class="lg:col-span-7 p-6 sm:p-10 lg:p-14 space-y-4">
-          <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">운영 과정 및 성과</div>
-          <ol class="divide-y divide-hairline border-y border-hairline text-sm">
-            <li class="py-3.5 flex gap-3">
-              <span class="font-mono text-xs text-cobalt font-semibold shrink-0 pt-0.5">①</span>
+          <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">운영 과정</div>
+          <ol class="divide-y divide-hairline border-y border-hairline t-body">
+            <li class="py-4 flex gap-3">
+              <span class="font-mono t-label text-cobalt font-semibold shrink-0 pt-0.5">①</span>
               <div><strong class="font-semibold text-ink">쉐도잉 숏폼:</strong> 시청 지속 시간 증대를 위한 5단계 구조 설계 [후킹(3초 퀴즈) → 무자막 → 자막 → 쉐도잉 → 복습]</div>
             </li>
-            <li class="py-3.5 flex gap-3">
-              <span class="font-mono text-xs text-cobalt font-semibold shrink-0 pt-0.5">②</span>
-              <div><strong class="font-semibold text-ink">카드뉴스:</strong> 성지순례 코스, 손민수 간식, 버블 대화 등 소재 다각화 및 후킹 문구로 클릭 유도</div>
+            <li class="py-4 flex gap-3">
+              <span class="font-mono t-label text-cobalt font-semibold shrink-0 pt-0.5">②</span>
+              <div><strong class="font-semibold text-ink">카드뉴스:</strong> 케이팝 트렌드 큐레이션, 성지순례 코스, 밈 스티커 배포 등 소재 다각화 및 후킹 카피로 클릭 유도</div>
             </li>
-            <li class="py-3.5 flex gap-3">
-              <span class="font-mono text-xs text-cobalt font-semibold shrink-0 pt-0.5">③</span>
-              <div><strong class="font-semibold text-ink">성과 기반 확장:</strong> 인사이트 모니터링을 통해 시청 지속 시간과 공유율이 높은 포맷을 파악하고 라이프스타일·팬 인터뷰 등으로 카테고리 확장</div>
+            <li class="py-4 flex gap-3">
+              <span class="font-mono t-label text-cobalt font-semibold shrink-0 pt-0.5">③</span>
+              <div><strong class="font-semibold text-ink">인사이트 기반 확장:</strong> 성과 모니터링을 통해 시청 지속 시간과 공유율이 높은 포맷을 파악하고, 라이프스타일·팬 인터뷰 등으로 카테고리 확장</div>
             </li>
           </ol>
         </div>
       </div>
 
-      <!-- TOP PERFORMING ARCHIVE (8 Clickable Thumbnail Cards) -->
+      <!-- TOP PERFORMING ARCHIVE -->
       <div class="p-6 sm:p-10 lg:p-14 space-y-6 reveal">
-        <div>
-          <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">TOP PERFORMING ARCHIVE</div>
-          <p class="text-xs text-muted mt-1">각 썸네일을 클릭하면 해당 인스타그램 게시물·릴스로 바로 이동합니다.</p>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">TOP PERFORMING ARCHIVE</div>
+            <p class="t-body-sm text-muted mt-1">각 썸네일을 클릭하면 해당 콘텐츠로 바로 이동합니다.</p>
+          </div>
+          <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold tracking-[0.06em] px-4 py-2.5 border border-ink bg-ink text-paper hover:bg-cobalt hover:border-cobalt transition-colors">
+            인스타그램 채널 바로가기 ↗
+          </a>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <!-- 01: href에 인스타 링크, .img-slot 안에 <img> 삽입 -->
-          <a href="#IG_POST_01" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_01" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">01 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 01</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">73.9만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">2026년 D-17 새해 첫 곡 추천</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-cobalt tabular-nums">73.9만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">2026년 D-17 새해첫곡</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 02 -->
-          <a href="#IG_POST_02" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_02" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">02 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 02</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">73.2만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">킥플립 전원 버블 맛집</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-cobalt tabular-nums">73.2만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">킥플립 전원 버블 맛집</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 03 -->
-          <a href="#IG_POST_03" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_03" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">03 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 03</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">50.7만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">올영 세일 대비 원희 파우치 구경</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-cobalt tabular-nums">50.7만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">원희 파우치 구경</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 04 -->
-          <a href="#IG_POST_04" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_04" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">04 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 04</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">40.1만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">돌고 도는 미남들의 질투</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-cobalt tabular-nums">40.1만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">돌고 도는 미남들의 질투</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 05 -->
-          <a href="#IG_POST_05" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_05" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">05 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 05</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-ink tabular-nums">30.9만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">문학 속에서 최애와 나를 발견하다</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-ink tabular-nums">30.9만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">이모지 검색</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 06 -->
-          <a href="#IG_POST_06" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_06" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">06 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 06</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-ink tabular-nums">25만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">요즘 남돌들이 무서워한다는 병</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-ink tabular-nums">25만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">요즘 남돌들이 무서워하는 병</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 07 -->
-          <a href="#IG_POST_07" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_07" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">07 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 07</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-ink tabular-nums">12.3만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">연예인 말투로 챗봇 AI 인터뷰</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-ink tabular-nums">11.3만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">내 아이폰 키보드에는 최애가 산다</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
-
-          <!-- 08 -->
-          <a href="#IG_POST_08" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
+          <a href="#INSTAGRAM_POST_URL_08" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
             <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">08 / 4:5</div></div>
+              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL 08</div><div class="font-mono text-[9px] text-muted mt-0.5">4:5 RATIO</div></div>
             </div>
             <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-              <div>
-                <div class="font-mono text-xs font-semibold text-ink tabular-nums">11.3만 VIEWS</div>
-                <div class="text-sm font-bold text-ink mt-1 leading-snug">내 아이폰 키보드에는 최애가 산다</div>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
+              <div><div class="font-mono t-label font-semibold text-ink tabular-nums">11.2만 VIEWS</div><div class="t-body font-bold text-ink mt-1 leading-snug">06년생 남돌 패션 아이템</div></div>
+              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2 border-t border-hairline"><span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span></div>
             </div>
           </a>
         </div>
@@ -805,328 +921,517 @@
     </section>
 
     <!-- =========================================================
-         6. TRACK 02 — 상상은 현실이 돼 (DARK OBSIDIAN #0D0D0F)
+         F. TRACK 02 — 상상은 현실이 돼 (DARK OBSIDIAN + MULTI-IMAGE CAROUSELS)
+         순서: 01 팬미팅 → 02 미니홈피 → 03 역팬싸 → 04 가상 MD → 05 듀오링고
          ========================================================= -->
     <section id="track-02" data-track-label="02 — 상상은 현실이 돼" class="bg-obsidian text-obsidianInk border-b border-obsidianLine">
+      <!-- Track Header -->
       <div class="px-6 sm:px-10 lg:px-14 py-12 border-b border-obsidianLine space-y-3 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-obsidianMuted">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-obsidianMuted">
           <span class="text-cobalt font-semibold">TRACK 02 · 5 WORKS</span>
-          <span class="tabular-nums">04:00</span>
+          <span class="tabular-nums">04:30</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.04em] text-obsidianInk">
-          상상은 현실이 돼
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-obsidianInk">
+          02 / 상상은 현실이 돼
         </h2>
-        <p class="text-sm text-obsidianMuted">
-          AI를 통해 기획의 한계를 넘다 — 코딩 비전공자가 바이브 코딩과 기획력으로 구현한 5개의 인터랙티브·IP 확장 아카이브
-        </p>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-3">
+          <span><strong class="font-mono text-obsidianInk mr-1.5">장르</strong>Interactive, Gamification, IP Expansion</span>
+          <span><strong class="font-mono text-obsidianInk mr-1.5">크레딧</strong>이윤지 (100%)</span>
+          <span><strong class="font-mono text-obsidianInk mr-1.5">툴</strong>Generative AI, GitHub Pages, Figma, Photoshop</span>
+          <span><strong class="font-mono text-obsidianInk mr-1.5">역량</strong>팬덤 심리 분석, AI 활용, 기획 및 스토리텔링, 바이럴 구조 설계</span>
+        </div>
       </div>
 
-      <!-- ===== PROJECT 01: 역(逆) 영통 팬싸 시뮬레이터 ===== -->
-      <article id="proj-01" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-6">
-          <div class="space-y-2.5">
-            <div class="font-mono text-xs text-cobalt font-semibold">01 / INTERACTIVE & FAN EXPERIENCE</div>
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-obsidianInk">① 역(逆) 영통 팬싸 시뮬레이터</h3>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidianMuted border-t border-obsidianLine pt-2.5">
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">장르</strong>Interactive & Fan Experience</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">툴</strong>Generative AI (Vibe Coding), GitHub Pages</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">역량</strong>팬덤 심리 분석, 바이럴 구조 설계, AI 기반 프로토타이핑</span>
+      <!-- Quick-Jump Sub-Tabs (Strict Order 01 ~ 05) -->
+      <div class="flex overflow-x-auto no-scrollbar border-b border-obsidianLine font-mono t-label tracking-[0.06em] text-obsidianMuted">
+        <a href="#t2-p1" class="shrink-0 px-5 py-3.5 border-r border-obsidianLine hover:bg-cobalt hover:text-white transition-colors">01 팬미팅 가상 프로모션</a>
+        <a href="#t2-p2" class="shrink-0 px-5 py-3.5 border-r border-obsidianLine hover:bg-cobalt hover:text-white transition-colors">02 5세대 미니홈피</a>
+        <a href="#t2-p3" class="shrink-0 px-5 py-3.5 border-r border-obsidianLine hover:bg-cobalt hover:text-white transition-colors">03 역(逆) 영통 팬싸 시뮬레이터</a>
+        <a href="#t2-p4" class="shrink-0 px-5 py-3.5 border-r border-obsidianLine hover:bg-cobalt hover:text-white transition-colors">04 가상 MD 기획</a>
+        <a href="#t2-p5" class="shrink-0 px-5 py-3.5 border-r border-obsidianLine hover:bg-cobalt hover:text-white transition-colors">05 듀오링고 콜라보</a>
+      </div>
+
+      <!-- ===== PROJECT 01: NCT WISH 팬미팅 가상 프로모션 ===== -->
+      <article id="t2-p1" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-7">
+          <div class="space-y-3">
+            <h3 class="t-project-title font-bold tracking-[-0.03em] text-obsidianInk">① NCT WISH 팬미팅 가상 프로모션 (운명의 왕자님 찾기)</h3>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-2.5">
+              <span><strong class="font-mono text-obsidianInk mr-1">장르</strong>Interactive & Gamification</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">툴</strong>Generative AI, GitHub Pages, Photoshop</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">역량</strong>바이브 코딩, 기획, 글쓰기 및 스토리텔링, SNS 서치 및 모니터링</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border border-obsidianLine divide-x divide-obsidianLine">
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">X 실시간 트렌드</div><div class="font-mono text-lg font-semibold text-cobalt mt-0.5">1~3위</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">바이럴 범위</div><div class="font-mono text-lg font-semibold text-obsidianInk mt-0.5">다국적 · 타팬덤 확산</div></div>
+          </div>
+
+          <div class="space-y-4 t-body text-[#D4D4D8] leading-relaxed">
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <p>오프라인 팬미팅의 콘셉트를 온라인 사전 체험으로 확장해, 팬덤의 기대감과 참여 열기를 끌어올리는 인터랙티브 프로모션 테스트를 기획했습니다.</p>
+            </div>
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능</div>
+              <p>15개 문항의 선택지 로직에 따라 멤버 6명 중 ‘운명의 왕자님’ 매칭(반복 참여 유도), ‘약혼 발표하기(결과 공유)’ 버튼으로 X 바이럴을 설계했으며, 멤버별 캐릭터성을 녹여낸 스토리와 효과음·BGM으로 몰입을 극대화했습니다.</p>
+            </div>
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
+              <p>X 실시간 트렌드 1~3위, “공식 프로모션인 줄 알았다”는 호평과 함께 다국적 유저 및 타 팬덤으로 자발적 확산되었습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Multi-Image Editorial Carousel + Action Buttons -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
+          <!-- 슬라이드 추가 방법: .carousel-slide 블록을 복사해서 붙여넣으면 개수(01/04 등)와 인디케이터가 자동 반영됩니다 -->
+          <div class="editorial-carousel" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <!-- Slide 01 -->
+                <div class="carousel-slide" data-caption="SLIDE 01 — 메인 테스트 화면 UI">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- 아래 img 태그 주석을 풀고 이미지 경로를 넣으세요 -->
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="운명의 왕자님 찾기 메인 UI" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">메인 화면 캡처 (테스트 시작 / 질문 화면)</div>
+                  </div>
+                </div>
+                <!-- Slide 02 -->
+                <div class="carousel-slide" data-caption="SLIDE 02 — 멤버 결과 카드 & 서사 화면">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="결과 카드 화면" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">기능 상세 화면 (결과 카드 / 약혼 발표하기)</div>
+                  </div>
+                </div>
+                <!-- Slide 03 -->
+                <div class="carousel-slide" data-caption="SLIDE 03 — X 실시간 트렌드 & 국내외 반응">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="트위터 실시간 트렌드 및 반응" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">트위터·인스타 반응 캡처 (트렌드 2~4위)</div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
+            </div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-obsidianMuted truncate" data-caption-display>SLIDE 01 — 메인 테스트 화면 UI</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-obsidianInk tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Links -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="#PRINCE_TEST_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
+              <span>LIVE WEBPAGE</span><span>↗</span>
+            </a>
+            <a href="#PRINCE_IG_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
+              <span>INSTAGRAM POST</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 02: 미니홈피 5세대 남자아이돌 ver. ===== -->
+      <article id="t2-p2" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-7">
+          <div class="space-y-3">
+            <h3 class="t-project-title font-bold tracking-[-0.03em] text-obsidianInk">② 미니홈피 5세대 남자아이돌 ver.</h3>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-2.5">
+              <span><strong class="font-mono text-obsidianInk mr-1">장르</strong>Interactive & Gamification</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">툴</strong>Generative AI, GitHub Pages, Photoshop</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">역량</strong>기획, 디자인, 글쓰기 및 스토리텔링, 트렌드 결합, 바이브 코딩</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 border border-obsidianLine divide-x divide-obsidianLine">
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">대형 매거진 소개</div><div class="font-mono text-lg font-semibold text-cobalt mt-0.5">HIGH CUT (80만 팔로워)</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">PROMOTION</div><div class="font-mono text-lg font-semibold text-obsidianInk mt-0.5">오가닉 자발적 확산</div></div>
+          </div>
+
+          <div class="space-y-4 t-body text-[#D4D4D8] leading-relaxed">
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <p>Y2K 트렌드와 5세대 남자아이돌 IP를 결합해 2010년대 싸이월드 미니홈피 감성을 재현한 인터랙티브 페이지를 기획했습니다.</p>
+            </div>
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능/div>
+              <ul class="space-y-1">
+                <li>— 멤버별 미니홈피 구성 (방명록 & 사진첩)</li>
+                <li>— 멤버 성향에 맞춘 그 시절 감성의 BGM 자동 재생</li>
+                <li>— 방명록 댓글 키워드 인식 → 멤버의 자동 답글</li>
+                <li>— 사진첩 댓글·하트 기능 / 그 시절 감성으로 이미지 보정</li>
+                <li>— 도토리 3개 수집 시 히든 사진 팝업</li>
+                <li>` → 추억 기반 UX를 활용해 체류 시간과 감정 몰입도를 높이는 경험 설계`</li>
+              </ul>
+            </div>
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
+              <p>X 중심 자발적 확산 및 팔로워 80만 규모 매거진 ‘하이컷(HIGH CUT)’ 공식 계정에 프로젝트 소개글이 업로드되며 오가닉 홍보를 달성했습니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Multi-Image Editorial Carousel + Action Buttons -->
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
+          <div class="editorial-carousel" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-slide" data-caption="SLIDE 01 — 미니홈피 메인 & 사진첩 UI">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="미니홈피 메인 UI" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">메인 화면 캡처 (미니홈피 사진첩 / BGM)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 02 — 방명록 자동 답글 & 도토리 히든 기능">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="방명록 및 도토리 기능" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">기능 상세 화면 (방명록 답글 / 히든 사진)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 03 — 하이컷 매거진 소개 & X 유저 반응">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="하이컷 소개 및 트위터 반응" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">트위터·인스타 반응 캡처 (HIGH CUT 80만)</div>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
+            </div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-obsidianMuted truncate" data-caption-display>SLIDE 01 — 미니홈피 메인 & 사진첩 UI</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-obsidianInk tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="#MINIHOMPY_WEB_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
+              <span>LIVE WEBPAGE</span><span>↗</span>
+            </a>
+            <a href="#MINIHOMPY_HIGHCUT_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
+              <span>HIGH CUT / IG POST</span><span>↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 03: 역(逆) 영통 팬싸 시뮬레이터 ===== -->
+      <article id="t2-p3" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-7">
+          <div class="space-y-3">
+            <h3 class="t-project-title font-bold tracking-[-0.03em] text-obsidianInk">③ 역(逆) 영통 팬싸 시뮬레이터</h3>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-2.5">
+              <span><strong class="font-mono text-obsidianInk mr-1">장르</strong>Interactive & Fan Experience</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">툴</strong>Generative AI (Vibe Coding), GitHub Pages</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">역량</strong>기획, 바이브 코딩, 케이팝 문화 이해도, 팬덤 심리 분석</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 border border-obsidianLine divide-y sm:divide-y-0 sm:divide-x divide-obsidianLine">
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">X VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">405만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">BOOKMARKS</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">3.3만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">RETWEETS</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">8,463</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">X VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">405만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">BOOKMARKS</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">3.3만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">RETWEETS</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">8,463</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2만</div></div>
           </div>
 
-          <div class="space-y-4 text-sm text-[#D4D4D8] leading-relaxed">
+          <div class="space-y-4 t-body text-[#D4D4D8] leading-relaxed">
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
-              <p>‘사주로 보는 내 아이돌 포지션’ 등 Z세대의 아이돌 역할 몰입·자기표현 트렌드를 포착하고, 영통 팬싸 후기를 보며 갖는 순발력 호기심을 <strong class="text-white">‘내가 아이돌이 되어 답하는 역팬싸 체험’</strong>으로 재해석했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <p>‘사주로 보는 내 아이돌 포지션’ 등 K-POP 팬덤 내 아이돌 역할 몰입 및 자기표현 트렌드를 포착했습니다. 영통 팬싸 후기를 보며 갖는 “나라면 저 질문에 센스 있게 답할 수 있을까?”라는 호기심을 <strong class="text-white">‘내가 아이돌이 되어 답하는 역팬싸 체험’</strong>으로 재해석했으며, 별도 앱 설치 없는 웹 구조로 진입 장벽을 최소화했습니다.</p>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능 및 과정</div>
-              <p>바이브 코딩(AI)으로 단독 구현·배포. 이름·애칭·관계 설정 및 최애 사진/움짤/영상 업로드, 캠·마이크 연동, 90초 이지/7초 하드 모드, 그리고 2차 창작(릴스 등)을 자연 유도하는 녹화 기능을 설계했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능 및 구현 과정</div>
+              <ul class="space-y-1">
+                <li>— 바이브 코딩(AI)으로 비개발자 단독 기획·구현·배포</li>
+                <li>— 초개인화 커스터마이징(이름·애칭·관계·최애 사진/움짤/영상 업로드, 캠·마이크 연동)</li>
+                <li>— 게이미피케이션(90초 자유 답변 이지 모드 & 7초 순발력 하드 모드)</li>
+                <li>— 바이럴 장치(녹화 기능으로 릴스·X 2차 창작 자연 유도)</li>
+              </ul>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">성과 및 인사이트</div>
-              <p>X 단일 트윗 조회수 405만 회, 리트윗 8,463회, 좋아요 2만 회, 북마크 3.3만 회 달성. 타 장르 확산 및 역팬싸 체험 릴스 2차 창작이 다수 생성되며 체험형 콘텐츠의 폭발적 확산력을 입증했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
+              <p>X 바이럴 트윗 조회수 405만 회·리트윗 8,463회·좋아요 2만·북마크 3.3만 달성, 타 장르 유저 확산 및 역팬싸 체험 릴스 등 자발적 2차 창작 다수 생성, 실제 영통 팬싸 전 질문 탐색 도구로 활용되었습니다.</p>
             </div>
           </div>
         </div>
 
+        <!-- Right Column: Multi-Image Editorial Carousel + Action Buttons -->
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <!-- IMAGE SLOT: 시뮬레이터 실제 구동 화면 <img> 삽입 -->
-            <div class="img-slot img-slot-dark aspect-[16/10] w-full text-obsidianMuted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT — 실제 구동 화면 삽입</div>
-                <div class="font-mono text-[10px] text-obsidianMuted mt-1">IMG / 16:10</div>
+          <div class="editorial-carousel" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-slide" data-caption="SLIDE 01 — 역(逆) 영통 팬싸 시뮬레이터 메인 화면">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="역팬싸 시뮬레이터 메인 UI" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">메인 화면 캡처 (캠·마이크·질문 실행 화면)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 02 — 맞춤 설정 & 이지/하드 모드 UI">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="맞춤 설정 및 난이도 모드" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">기능 상세 화면 (커스터마이징 / 90초·7초 모드)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 03 — 405만 바이럴 트윗 & 체험 릴스 반응">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="405만 바이럴 트윗 및 릴스 반응" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">트위터·인스타 반응 캡처 (조회수 405만 / 릴스)</div>
+                  </div>
+                </div>
               </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">VIRAL CAPTURE 01</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">405만 트윗 캡처</div></div>
-              </div>
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">VIRAL CAPTURE 02</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">인용 / 체험 릴스 캡처</div></div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-obsidianMuted truncate" data-caption-display>SLIDE 01 — 역(逆) 영통 팬싸 시뮬레이터 메인 화면</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-obsidianInk tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <a href="#SIMULATOR_WEB_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
-              <span>시뮬레이터 웹페이지 바로가기</span><span>↗</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="#SIMULATOR_WEB_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
+              <span>LIVE WEBPAGE</span><span>↗</span>
             </a>
-            <a href="#SIMULATOR_VIRAL_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
-              <span>X 바이럴 반응 보기</span><span>↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== PROJECT 02: NCT WISH 팬미팅 가상 프로모션 ===== -->
-      <article id="proj-02" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-6">
-          <div class="space-y-2.5">
-            <div class="font-mono text-xs text-cobalt font-semibold">02 / INTERACTIVE & GAMIFICATION</div>
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-obsidianInk">② NCT WISH 팬미팅 가상 프로모션 (운명의 왕자님 찾기)</h3>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidianMuted border-t border-obsidianLine pt-2.5">
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">장르</strong>Interactive & Gamification</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">툴</strong>Generative AI, GitHub Pages, Photoshop</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">역량</strong>AI 활용, 기획, 글쓰기 및 스토리텔링</span>
-            </div>
-          </div>
-
-          <div class="space-y-4 text-sm text-[#D4D4D8] leading-relaxed">
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
-              <p>오프라인 팬미팅 콘셉트를 온라인 사전 체험으로 확장해 팬덤의 기대감과 참여 열기를 끌어올리는 인터랙티브 테스트를 기획했습니다.</p>
-            </div>
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능 및 과정</div>
-              <p>`15개 문항의 선택지 로직에 따라 멤버 6명 중 '운명의 왕자님' 매칭 → 반복 참여 유도
-                [약혼 발표하기(결과 공유)] 버튼을 통한 트위터 바이럴 유도
-                멤버별 특징을 적절히 녹여낸 스토리 + 효과음 및 배경음악으로 몰입 유도`</p>
-            </div>
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
-              <p>`X(구 트위터) 실시간 트렌드 1~3위 (‘운명의 왕자님’, ‘당신의 왕자님’ 등)
-                “공식 프로모션인 줄 알았다”는 호평
-                다국적 유저 참여 및 타팬덤에도 확산`</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="img-slot img-slot-dark aspect-[16/10] w-full text-obsidianMuted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT — 실제 구동 화면 삽입</div>
-                <div class="font-mono text-[10px] text-obsidianMuted mt-1">IMG / 16:10</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 01</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">실시간 트렌드 캡처</div></div>
-              </div>
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 02</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">국내외 반응 캡처</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <a href="#PRINCE_TEST_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
-              <span>테스트 웹페이지 바로가기</span><span>↗</span>
-            </a>
-            <a href="#PRINCE_POST_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
-              <span>관련 게시물 보기</span><span>↗</span>
-            </a>
-          </div>
-        </div>
-      </article>
-
-      <!-- ===== PROJECT 03: 미니홈피 5세대 남자아이돌 ver. ===== -->
-      <article id="proj-03" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-6">
-          <div class="space-y-2.5">
-            <div class="font-mono text-xs text-cobalt font-semibold">03 / INTERACTIVE & GAMIFICATION</div>
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-obsidianInk">③ 미니홈피 5세대 남자아이돌 ver.</h3>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidianMuted border-t border-obsidianLine pt-2.5">
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">장르</strong>Interactive & Gamification</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">툴</strong>Generative AI, GitHub Pages, Photoshop</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">역량</strong>AI 활용, 기획, 디자인, 스토리텔링</span>
-            </div>
-          </div>
-
-          <div class="space-y-4 text-sm text-[#D4D4D8] leading-relaxed">
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
-              <p>Y2K 트렌드와 아이돌 IP를 결합해 2000년대 싸이월드 미니홈피 감성을 재현한 인터랙티브 페이지를 기획했습니다.</p>
-            </div>
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">주요 기능 및 과정</div>
-              <p>멤버별 방명록 키워드 인식 자동 답글, 성향별 BGM 자동 재생, 도토리 3개 수집 시 히든 사진 팝업으로 체류 시간과 몰입도를 높였습니다.</p>
-            </div>
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
-              <p>X 자발적 확산 및 팔로워 80만 규모 매거진 ‘하이컷(HIGH CUT)’ 공식 계정에 소개글이 자발적으로 업로드되며 오가닉 홍보를 달성했습니다.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="img-slot img-slot-dark aspect-[16/10] w-full text-obsidianMuted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT — 실제 구동 화면 삽입</div>
-                <div class="font-mono text-[10px] text-obsidianMuted mt-1">IMG / 16:10</div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 01</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">하이컷 소개글 캡처</div></div>
-              </div>
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 02</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">트위터 반응 캡처</div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <a href="#MINIHOMPY_WEB_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
-              <span>미니홈피 웹페이지 바로가기</span><span>↗</span>
-            </a>
-            <a href="#HIGHCUT_POST_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
-              <span>하이컷 소개글 보기</span><span>↗</span>
+            <a href="#SIMULATOR_VIRAL_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-obsidianLine text-obsidianInk hover:border-obsidianInk transition-colors flex items-center justify-between">
+              <span>VIRAL TWEET / REELS</span><span>↗</span>
             </a>
           </div>
         </div>
       </article>
 
       <!-- ===== PROJECT 04: NCT WISH 가상 MD 기획 ===== -->
-      <article id="proj-04" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-6">
-          <div class="space-y-2.5">
-            <div class="font-mono text-xs text-cobalt font-semibold">04 / IP EXPANSION & MD CONCEPT</div>
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-obsidianInk">④ NCT WISH 가상 MD 기획 (Stardust Jelly Tint)</h3>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidianMuted border-t border-obsidianLine pt-2.5">
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">장르</strong>IP Expansion & MD Concept</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">툴</strong>Generative AI, Photoshop, Figma</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">역량</strong>AI 활용, 기획, 디자인, 스토리텔링</span>
+      <article id="t2-p4" class="grid grid-cols-1 lg:grid-cols-12 border-b border-obsidianLine reveal">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-7">
+          <div class="space-y-3">
+            <h3 class="t-project-title font-bold tracking-[-0.03em] text-obsidianInk">④ NCT WISH 가상 MD 기획 (Stardust Jelly Tint)</h3>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-2.5">
+              <span><strong class="font-mono text-obsidianInk mr-1">장르</strong>IP Expansion & MD Concept</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">툴</strong>Generative AI, Photoshop, Figma</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">역량</strong>기획, 디자인, 생성형 AI 활용, 스토리텔링, 카피라이팅</span>
             </div>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 border border-obsidianLine divide-y sm:divide-y-0 sm:divide-x divide-obsidianLine">
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">36만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1.8만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">SHARES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">SAVES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2.4천</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">36만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1.8만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">SHARES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">BOOKMARKS</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2.4천</div></div>
           </div>
 
-          <div class="space-y-4 text-sm text-[#D4D4D8] leading-relaxed">
+          <div class="space-y-4 t-body text-[#D4D4D8] leading-relaxed">
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도 및 과정</div>
-              <p>자기표현형 소비 팬덤 분석을 바탕으로 그룹 심볼 ‘별’과 ‘소원’ 모티브의 글로시 틴트를 기획. 퍼스널컬러 6종+립토퍼 네이밍·카피라이팅 및 AI 제품 비주얼을 구현했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <ul class="space-y-1">
+                <li>— NCT WISH는 사진 꾸미기·메이크업·굿즈 수집 등 자기표현형 소비 중점의 여성 팬들이 많다는 점에 주목</li>
+                <li>— 틴트는 일상에서 가장 자주 사용되는 뷰티 아이템으로, 팬이 IP를 일상에 자연스럽게 녹여낼 수 있는 매개체라고 판단</li>
+                <li>— 그룹의 심볼인 ‘별’과 ‘소원’을 모티브로 한 글로시 틴트 MD 기획</li>
+              </ul>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
-              <p>조회수 36만, 좋아요 1.8만, 공유 1만, 북마크 2.4천 기록. 국내외(영미권·일본·유럽 등) 팬들의 실제 발매 오인 및 출시 요청이 다수 발생했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">과정</div>
+              <ul class="space-y-1">
+                <li>— 아티스트 세계관과 컨셉에 맞춘 스토리텔링 및 디자인</li>
+                <li>`　“입술 위에 내려앉은 소원의 별가루. 6가지 색을 모두 모으면 마지막 소원이 완성될 거야!”`</li>
+                <li>— 퍼스널컬러를 고르게 반영해 멤버별 6가지 컬러 구성</li>
+                <li>— 컬러별 네이밍 및 카피라이팅 문구 직접 기획</li>
+                <li>— AI를 활용한 가상 제품 이미지 생성 후 색감 보정</li>
+              </ul>
+            </div>
+            <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
+              <p>실제 발매 제품으로 오인한 반응과 함께 국내외(영미권·일본·유럽 등) 팬들의 구매 문의 및 출시 요청이 다수 발생했습니다.</p>
             </div>
           </div>
         </div>
 
+        <!-- Right Column: Multi-Image Editorial Carousel + Action Button -->
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="img-slot img-slot-dark aspect-[16/10] w-full text-obsidianMuted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT — 가상 MD 비주얼 삽입</div>
-                <div class="font-mono text-[10px] text-obsidianMuted mt-1">IMG / 16:10</div>
+          <div class="editorial-carousel" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-slide" data-caption="SLIDE 01 — 스타더스트 젤리틴트 키 비주얼">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="가상 틴트 MD 키 비주얼" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">메인 화면 캡처 (가상 틴트 MD 키 비주얼)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 02 — 멤버별 6종 + 립토퍼 컬러 라인업">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="틴트 컬러 차트" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">기능 상세 화면 (컬러 차트 & 카피라이팅)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 03 — 국내외 팬 구매 문의 & 출시 요청 댓글">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="국내외 출시 요청 반응" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">트위터·인스타 반응 캡처 (글로벌 출시 요청)</div>
+                  </div>
+                </div>
               </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 01</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">컬러 차트 상세 이미지</div></div>
-              </div>
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 02</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">글로벌 출시 요청 댓글</div></div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-obsidianMuted truncate" data-caption-display>SLIDE 01 — 스타더스트 젤리틴트 키 비주얼</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-obsidianInk tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="pt-2">
-            <a href="#MD_IG_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
-              <span>인스타그램 게시물 바로가기</span><span>↗</span>
+          <div>
+            <a href="#MD_TINT_IG_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
+              <span>INSTAGRAM POST</span><span>↗</span>
             </a>
           </div>
         </div>
       </article>
 
       <!-- ===== PROJECT 05: 듀오링고 × K-POP 콜라보 아이디어 ===== -->
-      <article id="proj-05" class="grid grid-cols-1 lg:grid-cols-12 reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-6">
-          <div class="space-y-2.5">
-            <div class="font-mono text-xs text-cobalt font-semibold">05 / BRAND COLLABORATION & UX CONCEPT</div>
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-obsidianInk">⑤ 듀오링고 × K-POP 콜라보 아이디어</h3>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-obsidianMuted border-t border-obsidianLine pt-2.5">
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">장르</strong>Brand Collaboration & UX Concept</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">툴</strong>Generative AI, Figma, Photoshop</span>
-              <span><strong class="font-mono text-[10px] text-obsidianInk mr-1">역량</strong>AI 활용, 기획, 디자인</span>
+      <article id="t2-p5" class="grid grid-cols-1 lg:grid-cols-12 reveal">
+        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-obsidianLine space-y-7">
+          <div class="space-y-3">
+            <h3 class="t-project-title font-bold tracking-[-0.03em] text-obsidianInk">⑤ 듀오링고 × K-POP 콜라보 아이디어</h3>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-2.5">
+              <span><strong class="font-mono text-obsidianInk mr-1">장르</strong>Brand Collaboration & UX Concept</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">크레딧</strong>이윤지 (100%)</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">툴</strong>Generative AI, Figma, Photoshop</span>
+              <span><strong class="font-mono text-obsidianInk mr-1">역량</strong>기획, 디자인, 생성형 AI 활용, 페인포인트 도출</span>
             </div>
           </div>
 
           <div class="grid grid-cols-3 border border-obsidianLine divide-x divide-obsidianLine">
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">53.2만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2.5만</div></div>
-            <div class="p-3.5"><div class="font-mono text-[10px] text-obsidianMuted">SHARES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1.8만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">VIEWS</div><div class="font-mono text-xl font-semibold text-cobalt tabular-nums mt-0.5">53.2만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">LIKES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">2.5만</div></div>
+            <div class="p-3.5"><div class="font-mono t-kpi-label text-obsidianMuted">SHARES</div><div class="font-mono text-xl font-semibold text-obsidianInk tabular-nums mt-0.5">1.8만</div></div>
           </div>
 
-          <div class="space-y-4 text-sm text-[#D4D4D8] leading-relaxed">
+          <div class="space-y-4 t-body text-[#D4D4D8] leading-relaxed">
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도 및 과정</div>
-              <p>언어 학습 앱의 낮은 지속률 문제를 파악해 다국적 K-POP IP를 결합했습니다. Figma로 인앱 UI를 동일 구현하고, AI 3초 루프 캐릭터 애니메이션과 멤버 유행어·실제 음성을 반영했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <p>언어 학습 앱의 낮은 지속률 문제를 파악하고, K-POP 다국적 멤버 IP를 결합해 단순 학습을 ‘최애와 상호작용하는 경험’으로 재설계했습니다.</p>
+            </div>
+             <div>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">과정</div>
+              <ul class="space-y-1">
+                <li>— 피그마 템플릿을 이용해 인앱 UI와 동일한 화면을 구현</li>
+                <li>— 아이돌 공식 캐릭터를 AI로 생성 후 3초 루프 애니메이션으로 제작</li>
+                <li>— 멤버의 유행어 및 실제 음성을 반영한 학습 문장 설계</li>
+              </ul>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
-              <p>조회수 53.2만, 좋아요 2.5만, 공유 1.8만 기록. 공식 콜라보로 착각한 반응과 듀오링고 공식 계정 태그 출시 요청이 확산되었습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">성과</div>
+              <p>“공식 업데이트인 줄 알았다”는 반응 다수 및 듀오링고 공식 계정 태그·출시 요청이 쇄도하며 엔터테인먼트 IP의 타 산업(교육) 확장 가능성을 확인했습니다.</p>
             </div>
           </div>
         </div>
 
+        <!-- Right Column: Multi-Image Editorial Carousel + Action Button -->
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="img-slot img-slot-dark aspect-[16/10] w-full text-obsidianMuted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT — 콜라보 UI 화면 삽입</div>
-                <div class="font-mono text-[10px] text-obsidianMuted mt-1">IMG / 16:10</div>
+          <div class="editorial-carousel" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <div class="carousel-slide" data-caption="SLIDE 01 — 듀오링고 × K-POP 인앱 UI 구현">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="듀오링고 콜라보 메인 UI" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">메인 화면 캡처 (Figma 인앱 UI 목업)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 02 — AI 캐릭터 3초 루프 & 학습 문장">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="학습 문장 및 캐릭터 애니메이션" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">기능 상세 화면 (캐릭터 루프 & 학습 화면)</div>
+                  </div>
+                </div>
+                <div class="carousel-slide" data-caption="SLIDE 03 — X 확산(20만+) & 글로벌 출시 요청 반응">
+                  <span class="slot-mark slot-mark-tl text-obsidianMuted"></span><span class="slot-mark slot-mark-tr text-obsidianMuted"></span><span class="slot-mark slot-mark-bl text-obsidianMuted"></span><span class="slot-mark slot-mark-br text-obsidianMuted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="트위터 확산 및 글로벌 댓글" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-obsidianInk">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-obsidianMuted mt-1">트위터·인스타 반응 캡처 (53.2만 조회)</div>
+                  </div>
+                </div>
               </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 01</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">X 확산 캡처</div></div>
-              </div>
-              <div class="img-slot img-slot-dark aspect-[4/3] w-full text-obsidianMuted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-obsidianInk">CAPTURE 02</div><div class="font-mono text-[9px] text-obsidianMuted mt-0.5">글로벌 유저 반응</div></div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-obsidianMuted truncate" data-caption-display>SLIDE 01 — 듀오링고 × K-POP 인앱 UI 구현</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-obsidianInk tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
               </div>
             </div>
           </div>
 
-          <div class="pt-2">
-            <a href="#DUOLINGO_IG_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
-              <span>인스타그램 게시물 바로가기</span><span>↗</span>
+          <div>
+            <a href="#DUOLINGO_IG_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-cobalt bg-cobalt text-white hover:bg-transparent hover:text-cobalt transition-colors flex items-center justify-between">
+              <span>INSTAGRAM POST</span><span>↗</span>
             </a>
           </div>
         </div>
@@ -1134,72 +1439,81 @@
     </section>
 
     <!-- =========================================================
-         7. TRACK 03 — 우리의 마음은 닮아있다 (LIGHT #F6F6F3)
+         G. TRACK 03 — 우리의 마음은 닮아있다 (FAN:L♡G)
          ========================================================= -->
     <section id="track-03" data-track-label="03 — 우리의 마음은 닮아있다" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
           <span class="text-cobalt font-semibold">TRACK 03</span>
           <span class="tabular-nums">07:00</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">
-          우리의 마음은 닮아있다 <span class="text-lg sm:text-xl font-normal text-muted ml-1">— 팬로그 FAN:L♡G</span>
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-ink">
+          03 / 우리의 마음은 닮아있다 <span class="text-lg sm:text-xl font-normal text-muted ml-1">— 팬로그(FAN:L♡G)</span>
         </h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted border-t border-hairline pt-3">
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">장르</strong>팬 인사이트 & 커뮤니티</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">툴</strong>Google Form, Google Sheets, Figma</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">역량</strong>데이터 수집 및 관리, 커뮤니케이션, 큐레이션, 카피라이팅, 디자인</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-muted border-t border-hairline pt-3">
+          <span><strong class="font-mono text-ink mr-1.5">장르</strong>Fan Insight & Community Curation</span>
+          <span><strong class="font-mono text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
+          <span><strong class="font-mono text-ink mr-1.5">툴</strong>Google Form, Google Sheets, Figma</span>
+          <span><strong class="font-mono text-ink mr-1.5">역량</strong>기획, 큐레이션, 카피라이팅, 팬 커뮤니케이션, 데이터 수집 및 관리</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 reveal">
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-hairline space-y-8">
           <div class="grid grid-cols-3 border border-hairline divide-x divide-hairline">
-            <div class="p-4"><div class="font-mono text-[10px] text-muted uppercase">2주 오가닉 사연</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums mt-1">1,300+</div></div>
-            <div class="p-4"><div class="font-mono text-[10px] text-muted uppercase">최고 ER (평균 14%)</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-cobalt tabular-nums mt-1">26%</div></div>
-            <div class="p-4"><div class="font-mono text-[10px] text-muted uppercase">추가 모집 요청</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums mt-1">50+</div></div>
+            <div class="p-4"><div class="font-mono t-kpi-label text-muted uppercase">오가닉 사연</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums mt-1">약 2,000건</div></div>
+            <div class="p-4"><div class="font-mono t-kpi-label text-muted uppercase">최고 ER (평균 14%)</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-cobalt tabular-nums mt-1">26%</div></div>
+            <div class="p-4"><div class="font-mono t-kpi-label text-muted uppercase">추가 모집 요청</div><div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums mt-1">100+</div></div>
           </div>
 
-          <div class="space-y-5 text-sm text-ink leading-relaxed">
+          <div class="space-y-5 t-body text-ink leading-relaxed">
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt font-semibold mb-1.5">기획 의도</div>
-              <p>팬들이 최애와의 서사를 직접 기록하고 공유하게 함으로써 팬덤 내 유대감을 높이고 지속적인 채널 체류와 자발적 확산을 유도했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
+              <ul class="space-y-1">
+                <li>— “좋아하는 대상은 달라도 사랑하는 마음의 결은 같다.”는 인사이트에서 출발</li>
+                <li>— 최애와의 추억을 다수에게 소개하고 공감받으며 느끼는 ‘팬으로서의 뿌듯함과 자부심’을 콘텐츠 참여 동력으로 활용</li>
+                <li>— 자발적인 사연 제보와 공유를 통해 도달률을 높이고, 아티스트 본인의 반응(좋아요 등)까지 이끌어내어 화제성 극대화 및 채널 팔로우 전환 유도</li>
+              </ul>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt font-semibold mb-1.5">과정</div>
-              <p>구글폼 설문 제작 → 스프레드시트 연동 데이터 분류 및 단계별 시각화 → 다수 참여자 컨택 효율화 및 개별 DM 커뮤니케이션 → 카드뉴스 시리즈 발행.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">과정</div>
+              <ul class="space-y-1">
+                <li>— 최애와 덕질 관련 질문으로 구성된 구글폼 설문 제작</li>
+                <li>ex) 덕질 후 생긴 의외의 능력, 최애가 국어사전에 등재된다면, 지구 멸망 전 최애에게 한 마디</li>
+                <li>— 구글폼 응답을 스프레드시트와 연동하여 데이터 수집</li>
+                <li>— 아티스트별로 응답 분류,  진행 상황을 단계별로 시각화  → 다수 참여자와의 컨택 효율화</li>
+                <li>— 선정된 사연을 큐레이션하여 인스타그램 카드뉴스 시리즈로 발행</li>
+              </ul>
             </div>
             <div>
-              <div class="font-mono text-[10px] tracking-[0.12em] uppercase text-cobalt font-semibold mb-1.5">성과</div>
-              <p>2주간 1,300건 오가닉 사연 모집, 추가 모집 요청 50건+, 최고 ER 26%(평균 14%) 달성. <strong class="font-semibold">NCT 해찬·지성, 백예린, 아스트로, 크래비티</strong> 등 IP 당사자의 반응으로 높은 도달력을 확인했습니다.</p>
+              <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold mb-1.5">성과 및 도달력</div>
+              <p>타 팬덤 사연도 거부감 없이 소비되는 확장성을 입증했으며, IP 당사자인 아티스트(<strong class="font-semibold">NCT 해찬&지성, 백예린, 아스트로, 크래비티</strong> 등)의 직접 반응으로 높은 도달력을 확인했습니다.</p>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
           <div class="space-y-3">
-            <!-- IMAGE SLOT: 팬로그 카드뉴스 대표 이미지 <img> 삽입 -->
-            <div class="img-slot aspect-[16/10] w-full text-muted">
+            <div class="img-slot aspect-[4/3] w-full text-muted">
               <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
               <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-ink">IMAGE SLOT — FAN:L♡G 카드뉴스 삽입</div>
-                <div class="font-mono text-[10px] text-muted mt-1">IMG / 16:10</div>
+                <div class="font-mono text-xs text-ink">IMAGE SLOT — FAN:LOG SHOWCASE</div>
+                <div class="font-mono text-[10px] text-muted mt-1">팬로그 카드뉴스 대표 이미지 (4:3)</div>
               </div>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div class="img-slot aspect-[4/3] w-full text-muted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 01</div><div class="font-mono text-[9px] text-muted mt-0.5">팬 댓글 / DM 피드백</div></div>
+                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 01</div><div class="font-mono text-[9px] text-muted mt-0.5">팬 피드백 / DM 캡처</div></div>
               </div>
               <div class="img-slot aspect-[4/3] w-full text-muted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 02</div><div class="font-mono text-[9px] text-muted mt-0.5">아티스트 반응 / 시트 관리</div></div>
+                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 02</div><div class="font-mono text-[9px] text-muted mt-0.5">스프레드시트 / 아티스트 반응</div></div>
               </div>
             </div>
           </div>
 
-          <div class="pt-2">
-            <a href="#FANLOG_SERIES_URL" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-semibold py-3.5 px-4 border border-ink bg-ink text-paper hover:bg-cobalt hover:border-cobalt transition-colors flex items-center justify-between">
-              <span>FAN:L♡G 시리즈 보러가기</span><span>↗</span>
+          <div>
+            <a href="#FANLOG_INSTAGRAM_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3.5 px-4 border border-ink bg-ink text-paper hover:bg-cobalt hover:border-cobalt transition-colors flex items-center justify-between">
+              <span>INSTAGRAM SERIES</span><span>↗</span>
             </a>
           </div>
         </div>
@@ -1207,244 +1521,228 @@
     </section>
 
     <!-- =========================================================
-         8. TRACK 04 (BONUS TRACK) — 밈을 요리하는 법 (LIGHT #F6F6F3)
+         H. TRACK 04 / BONUS TRACK — 밈을 요리하는 법
          ========================================================= -->
     <section id="track-04" data-track-label="04 — BONUS TRACK: 밈을 요리하는 법" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
           <span class="text-cobalt font-semibold">TRACK 04 · BONUS TRACK</span>
           <span class="tabular-nums">08:30</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">
-          밈을 요리하는 법
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-ink">
+          04 / Bonus Track: 밈을 요리하는 법
         </h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted border-t border-hairline pt-3">
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">장르</strong>Creative & Edit</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">툴</strong>Photoshop, Figma, VLLO</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">역량</strong>트렌드 분석 및 응용, 디자인, 게이미피케이션</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-muted border-t border-hairline pt-3">
+          <span><strong class="font-mono text-ink mr-1.5">장르</strong>Creative & Edit</span>
+          <span><strong class="font-mono text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
+          <span><strong class="font-mono text-ink mr-1.5">툴</strong>Photoshop, Figma, VLLO, CapCut</span>
+          <span><strong class="font-mono text-ink mr-1.5">역량</strong>기획, 디자인, 영상 편집, 트렌드 분석 및 응용</span>
         </div>
       </div>
 
-      <!-- 4-Card Clickable Thumbnail Archive Grid -->
-      <div class="p-6 sm:p-10 lg:p-14 border-b border-hairline reveal">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <!-- Bonus 01 -->
-          <a href="#BONUS_01_URL" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
-            <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">REELS / 4:5</div></div>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">23.8만 VIEWS</div>
-                <h3 class="text-base font-bold text-ink">집중력 테스트 릴스</h3>
-                <p class="text-xs text-muted leading-relaxed">하츠투하츠 &lt;Focus&gt; 가사 착안, 1분 타이머 시선 고정 미션 & 방해 모션 배치</p>
+      <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-hairline border-b border-hairline reveal">
+        <article class="p-6 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <a href="#BONUS_FOCUS_REEL_URL" target="_blank" rel="noopener noreferrer" class="block">
+              <div class="img-slot aspect-[4/5] w-full text-muted hover:border-cobalt transition-colors">
+                <div class="slot-guide text-center px-4"><div class="font-mono text-[11px] text-ink">THUMBNAIL 01</div><div class="font-mono text-[10px] text-muted mt-1">집중력 테스트 릴스 (4:5)</div></div>
               </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2.5 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
-            </div>
+            </a>
+            <div class="font-mono t-label font-semibold text-cobalt tabular-nums">조회수 23.8만 · 좋아요 1.3만 · 공유 5.3천</div>
+            <h3 class="text-xl font-bold text-ink">집중력 테스트 릴스</h3>
+            <p class="t-body-sm text-muted leading-relaxed">
+              하츠투하츠 &lt;Focus&gt; 가사에서 착안해 1분 타이머 UI와 시선 고정 미션, 방해 요소 모션을 배치하여 시청 지속 시간 극대화
+            </p>
+          </div>
+          <a href="#BONUS_FOCUS_REEL_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3 px-4 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors flex items-center justify-between">
+            <span>VIEW ON INSTAGRAM</span><span>↗</span>
           </a>
+        </article>
 
-          <!-- Bonus 02 -->
-          <a href="#BONUS_02_URL" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
-            <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">SLIDE / 4:5</div></div>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">32만 VIEWS · 공유 7.5천</div>
-                <h3 class="text-base font-bold text-ink">슬라이드 기능 활용 추석 포스트</h3>
-                <p class="text-xs text-muted leading-relaxed">정지 이미지를 애니메이션처럼 연출한 푸딩 반갈 포스트로 자연스러운 확산 유도</p>
+        <article class="p-6 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <a href="#BONUS_SLIDE_POST_URL" target="_blank" rel="noopener noreferrer" class="block">
+              <div class="img-slot aspect-[4/5] w-full text-muted hover:border-cobalt transition-colors">
+                <div class="slot-guide text-center px-4"><div class="font-mono text-[11px] text-ink">THUMBNAIL 02</div><div class="font-mono text-[10px] text-muted mt-1">슬라이드 푸딩 포스트 (4:5)</div></div>
               </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2.5 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
-            </div>
+            </a>
+            <div class="font-mono t-label font-semibold text-cobalt tabular-nums">조회수 32만 · 좋아요 1.6만 · 공유 7.5천</div>
+            <h3 class="text-xl font-bold text-ink">슬라이드 푸딩 포스트</h3>
+            <p class="t-body-sm text-muted leading-relaxed">
+              인스타그램 슬라이드 기능으로 정지 이미지를 애니메이션처럼 연출(푸딩 갈라짐→아티스트 등장)하고, 추석 메시지와 공유 유도 문구로 도달률 극대화
+            </p>
+          </div>
+          <a href="#BONUS_SLIDE_POST_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3 px-4 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors flex items-center justify-between">
+            <span>VIEW ON INSTAGRAM</span><span>↗</span>
           </a>
+        </article>
 
-          <!-- Bonus 03 -->
-          <a href="#BONUS_03_URL" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
-            <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">STICKER / 4:5</div></div>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">11.3만 VIEWS</div>
-                <h3 class="text-base font-bold text-ink">PNG & 최애 이모지 스티커 배포</h3>
-                <p class="text-xs text-muted leading-relaxed">Z세대 사진 꾸미기 문화 겨냥, K-POP 밈 스티커 & 아이폰 신기능 활용 배포</p>
+        <article class="p-6 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <a href="#BONUS_STICKER_POST_URL" target="_blank" rel="noopener noreferrer" class="block">
+              <div class="img-slot aspect-[4/5] w-full text-muted hover:border-cobalt transition-colors">
+                <div class="slot-guide text-center px-4"><div class="font-mono text-[11px] text-ink">THUMBNAIL 03</div><div class="font-mono text-[10px] text-muted mt-1">PNG · 최애 이모지 스티커 (4:5)</div></div>
               </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2.5 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
-            </div>
+            </a>
+            <div class="font-mono t-label font-semibold text-cobalt tabular-nums">조회수 11.3만+</div>
+            <h3 class="text-xl font-bold text-ink">PNG · 최애 이모지 스티커</h3>
+            <p class="t-body-sm text-muted leading-relaxed">
+              직접 꾸미고 소유하는 Z세대 사진 꾸미기 문화를 겨냥해 K-POP 밈 스티커 및 아이폰 신기능·AI 기반 최애 이모지 스티커 제작 방법 소개 및 배포
+            </p>
+          </div>
+          <a href="#BONUS_STICKER_POST_URL" target="_blank" rel="noopener noreferrer" class="font-mono t-btn font-semibold py-3 px-4 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors flex items-center justify-between">
+            <span>VIEW ON INSTAGRAM</span><span>↗</span>
           </a>
-
-          <!-- Bonus 04 -->
-          <a href="#BONUS_04_URL" target="_blank" rel="noopener noreferrer" class="archive-card border border-hairline bg-paper flex flex-col">
-            <div class="img-slot aspect-[4/5] w-full border-0 border-b border-hairline text-muted">
-              <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">THUMBNAIL IMAGE SLOT</div><div class="font-mono text-[9px] text-muted mt-0.5">3D EDIT / 4:5</div></div>
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <div class="space-y-1.5">
-                <div class="font-mono text-xs font-semibold text-cobalt tabular-nums">21만 VIEWS</div>
-                <h3 class="text-base font-bold text-ink">3D 착시효과 피드 에딧</h3>
-                <p class="text-xs text-muted leading-relaxed">평면 이미지를 입체적으로 보이게 하는 피드 트렌드 디자인으로 시각적 주목도 강화</p>
-              </div>
-              <div class="font-mono text-[10px] tracking-[0.08em] text-muted flex items-center justify-between pt-2.5 border-t border-hairline">
-                <span>VIEW ON INSTAGRAM</span><span class="archive-arrow">↗</span>
-              </div>
-            </div>
-          </a>
-        </div>
+        </article>
       </div>
 
-      <!-- Hairline Summary Callout -->
-      <div class="px-6 sm:px-10 lg:px-14 py-6 bg-paperAlt/50 flex flex-wrap items-center gap-3 reveal">
-        <span class="font-mono text-[11px] font-semibold text-cobalt tracking-[0.1em]">[TRACK SUMMARY]</span>
-        <span class="text-sm sm:text-base font-bold text-ink">단순한 ‘시청’을 넘어 유저의 ‘행동(Play, Swipe, Share)’을 설계합니다.</span>
+      <div class="px-6 sm:px-10 lg:px-14 py-8 bg-paperAlt/50 text-center reveal">
+        <p class="text-base sm:text-lg font-bold tracking-[-0.02em] text-ink">
+          “단순한 ‘시청’을 넘어 유저의 ‘행동(Play, Swipe, Share)’을 설계합니다.”
+        </p>
       </div>
     </section>
 
     <!-- =========================================================
-         9. TRACK 05 — CHEMISTRY (LIGHT #F6F6F3)
+         I-1. TRACK 05 — CHEMISTRY
          ========================================================= -->
     <section id="track-05" data-track-label="05 — CHEMISTRY" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
+      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
           <span class="text-cobalt font-semibold">TRACK 05</span>
           <span class="tabular-nums">09:30</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">Chemistry</h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted border-t border-hairline pt-3">
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">장르</strong>Collaboration & Global Communication</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">역량</strong>유관부서 협업, 일정·가이드라인 관리, 글로벌 팬덤 모니터링</span>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-hairline reveal">
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 space-y-8">
-          <div class="space-y-3">
-            <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">① 외부 브랜드 협업 (일정 100% 준수)</div>
-            <ul class="space-y-2 text-sm text-ink leading-relaxed">
-              <li>— 다수의 외부 브랜드 담당자와 유연하게 소통하며 <strong class="font-semibold">가이드라인 해석 및 업로드 일정 100% 준수</strong></li>
-              <li>— <strong class="font-semibold">[포맨트]</strong> 제품 무드와 포인트를 정확히 반영해 내부 호평 및 실제 제품 품절 기여</li>
-              <li>— <strong class="font-semibold">[팬하트]</strong> 높은 콘텐츠 성과를 인정받아 기존 계약 금액 대비 추가 인센티브 수령</li>
-            </ul>
-          </div>
-
-          <div class="space-y-3 border-t border-hairline pt-6">
-            <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">② 글로벌 언어 & 문화 이해</div>
-            <p class="text-sm text-ink leading-relaxed">
-              영어(TOEIC 900 · 토스 AL), 스페인어(FLEX 901점 · 현지 어학연수), 일본어(회화 가능) 역량을 바탕으로 국내외 팬덤의 반응과 이슈를 실시간으로 모니터링하고 소통합니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-center space-y-4">
-          <!-- IMAGE SLOT: 포맨트 & 팬하트 메일 증빙 캡처 삽입 -->
-          <div class="img-slot aspect-[16/9] w-full text-muted">
-            <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-            <div class="slot-guide text-center px-4">
-              <div class="font-mono text-xs text-ink">IMAGE SLOT — 포맨트 협업 피드백 메일 캡처</div>
-              <div class="font-mono text-[10px] text-muted mt-1">IMG / 16:9</div>
-            </div>
-          </div>
-          <div class="img-slot aspect-[16/9] w-full text-muted">
-            <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-            <div class="slot-guide text-center px-4">
-              <div class="font-mono text-xs text-ink">IMAGE SLOT — 팬하트 추가 인센티브 메일 캡처</div>
-              <div class="font-mono text-[10px] text-muted mt-1">IMG / 16:9</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         10. TRACK 06 (HIDDEN TRACK) — OFF THE RECORD (LIGHT #F6F6F3)
-         ========================================================= -->
-    <section id="track-06" data-track-label="06 — HIDDEN TRACK: OFF THE RECORD" class="border-b border-hairline">
-      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-muted">
-          <span class="text-cobalt font-semibold">TRACK 06 · HIDDEN TRACK</span>
-          <span class="tabular-nums">10:15</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.04em] text-ink">Off the Record</h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-muted border-t border-hairline pt-3">
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">장르</strong>On-site Operation & Data Management</span>
-          <span><strong class="font-mono text-[11px] text-ink mr-1.5">툴</strong>Excel, Google Sheets, Google Analytics, Notion</span>
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-ink">05 / Chemistry</h2>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-muted border-t border-hairline pt-3">
+          <span><strong class="font-mono text-ink mr-1.5">장르</strong>Collaboration & Global Communication</span>
+          <span><strong class="font-mono text-ink mr-1.5">크레딧</strong>이윤지 (100%)</span>
+          <span><strong class="font-mono text-ink mr-1.5">역량</strong>유관부서 협업, 일정·가이드라인 관리, 글로벌 팬덤 모니터링</span>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-hairline reveal">
-        <div class="p-6 sm:p-10 lg:p-14 space-y-4">
-          <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">① 변수에 강한 현장 대응력 & 책임감</div>
-          <p class="text-sm text-ink leading-relaxed">
-            카페 아르바이트 시작 <strong class="font-semibold">1개월 만에 업무 습득력을 인정받아 정직원 제안</strong>을 받고 근무했습니다. 대면 고객 응대는 물론 재고 관리, 발주, 마감 정산까지 책임감과 꼼꼼함이 요구되는 실무를 전담했습니다.
+        <div class="p-6 sm:p-10 lg:p-14 space-y-6">
+          <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">① 외부 브랜드 B2B 협업</div>
+          <ul class="space-y-2.5 t-body text-ink leading-relaxed">
+            <li>— 다양한 브랜드와의 협업 과정에서 <strong class="font-semibold">가이드라인을 정확히 해석하고, 채널 특성에 맞게 재구성하여 콘텐츠 기획</strong></li>
+            <li>— <strong class="font-semibold">[포맨트 협업]</strong> 제품 무드와 소구 포인트를 정확히 반영해 내부 호평 및 실제 제품 품절 기여</li>
+            <li>— <strong class="font-semibold">[팬하트 협업]</strong> 높은 콘텐츠 성과를 인정받아 기존 계약 금액 대비 추가 인센티브 수령</li>
+          </ul>
+          <div class="img-slot aspect-[16/9] w-full text-muted">
+            <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
+            <div class="slot-guide text-center px-4">
+              <div class="font-mono text-[11px] text-ink">IMAGE SLOT — B2B FEEDBACK</div>
+              <div class="font-mono text-[10px] text-muted mt-1">포맨트·팬하트 담당자 메일 캡처 (16:9)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-10 lg:p-14 space-y-6">
+          <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">② 국내외 팬덤을 잇는 언어 & 문화 이해</div>
+          <p class="t-body text-ink leading-relaxed">
+            스페인 어학연수 경험을 통해 다양한 배경을 가진 사람들과 소통하고 어울리는 유연함을 체득하여, 각국 팬덤의 트렌드를 모니터링하고 소통할 수 있는 역량을 보유하고 있습니다.
           </p>
-          <p class="text-sm text-muted leading-relaxed border-t border-hairline pt-4">
-            음악방송, 팬사인회, 팬미팅 등 돌발 변수가 잦은 오프라인 팬 이벤트 현장에서도 침착하게 팬을 응대하고 일정을 매끄럽게 운영하는 밑거름입니다.
+          <dl class="divide-y divide-hairline border-y border-hairline t-body">
+            <div class="py-4 flex flex-wrap justify-between gap-2">
+              <dt class="font-semibold text-ink">영어 (English)</dt>
+              <dd class="font-mono t-label text-muted tabular-nums">TOEIC 900 · 토스 AL</dd>
+            </div>
+            <div class="py-4 flex flex-wrap justify-between gap-2">
+              <dt class="font-semibold text-ink">스페인어 (Spanish)</dt>
+              <dd class="font-mono t-label text-muted tabular-nums">전공 · FLEX(읽기/듣기/쓰기/말하기) 901/1000점 · 현지 어학연수</dd>
+            </div>
+              <div class="py-4 flex flex-wrap justify-between gap-2">
+              <dt class="font-semibold text-ink">일본어 (Japanese)</dt>
+              <dd class="font-mono t-label text-muted">일상 회회 가능</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         I-2. HIDDEN TRACK — OFF THE RECORD
+         ========================================================= -->
+    <section id="hidden-track" data-track-label="HT — OFF THE RECORD" class="border-b border-hairline">
+      <div class="px-6 sm:px-10 lg:px-14 py-10 border-b border-hairline space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
+          <span class="text-cobalt font-semibold">HIDDEN TRACK</span>
+          <span class="tabular-nums">10:30</span>
+        </div>
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-ink">Hidden Track / Off the Record</h2>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-muted border-t border-hairline pt-3">
+          <span><strong class="font-mono text-ink mr-1.5">장르</strong>On-site Operation & Data Management</span>
+          <span><strong class="font-mono text-ink mr-1.5">툴</strong>Excel, Google Sheets, Google Analytics, Notion</span>
+          <span><strong class="font-mono text-ink mr-1.5">역량</strong>현장 대응력, 데이터 기반 운영, 예산·행정 관리</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-hairline reveal">
+        <div class="p-6 sm:p-10 lg:p-14 space-y-5">
+          <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">① 변수에 강한 현장 대응력 & 책임감</div>
+          <p class="t-body text-ink leading-relaxed">
+            카페 아르바이트 시작 <strong class="font-semibold">1개월 만에 업무 습득력을 인정받아 정직원 제안</strong>을 받고 근무했습니다. 대면 고객 응대는 물론 재고 관리, 발주, 마감 정산 등 높은 꼼꼼함과 책임감이 요구되는 실무를 전담했습니다.
+          </p>
+          <p class="t-body-sm text-muted leading-relaxed border-t border-hairline pt-4">
+            카페 근무 경험 외에도 과외, 시험 부감독, 팝업 아르바이트 등의 경험을 통해 돌발 변수가 잦은 오프라인 현장에서도 침착하게 응대하고 매끄럽게 운영할 수 있습니다.
           </p>
         </div>
 
-        <div class="p-6 sm:p-10 lg:p-14 space-y-4">
-          <div class="font-mono text-[11px] tracking-[0.12em] uppercase text-cobalt font-semibold">② 꼼꼼한 운영 체계화 & 성과 모니터링</div>
-          <ul class="space-y-2.5 text-sm text-ink leading-relaxed">
-            <li>— <strong class="font-semibold">1,300건 팬 데이터 운영:</strong> 구글폼–스프레드시트 연동으로 사연 분류 및 컨택 체계화</li>
-            <li>— <strong class="font-semibold">성과 지표 분석:</strong> Google Analytics · 컴퓨터활용능력 2급 기반 데이터 정리 및 개선 방향 도출</li>
-            <li>— <strong class="font-semibold">정확한 예산·행정 감각:</strong> 경영학 이중전공, 학회 총무(예산 관리), 전산세무 2급·전산회계 1급·재경관리사 보유</li>
+        <div class="p-6 sm:p-10 lg:p-14 space-y-5">
+          <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt font-semibold">② 꼼꼼한 운영 체계화 & 성과 모니터링</div>
+          <ul class="space-y-3 t-body text-ink leading-relaxed">
+            <li>— <strong class="font-semibold">데이터 운영:</strong> 구글폼–스프레드시트 연동으로 약 2,000건의 팬 참여 데이터를 분류·시각화하여 컨택 효율화</li>
+            <li>— <strong class="font-semibold">지표 분석:</strong> Google Analytics·컴퓨터활용능력 2급 기반으로 SNS·커뮤니티 성과 지표 정리 및 개선안 도출</li>
+            <li>— <strong class="font-semibold">예산·행정 정확도:</strong> 경영학 이중전공, 학회 총무(예산 관리), 회계·재무 자격 3종(전산세무 2급·전산회계 1급·재경관리사) 보유</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         11. OUTRO — NEXT STAGE: MORE VISION (DARK OBSIDIAN #0D0D0F)
+         J. OUTRO — NEXT STAGE: MORE VISION (NO SIMULATOR LIVE)
          ========================================================= -->
     <footer id="outro" data-track-label="OUTRO — NEXT STAGE: MORE VISION" class="bg-obsidian text-obsidianInk">
-      <div class="px-6 sm:px-10 lg:px-14 py-14 border-b border-obsidianLine space-y-4 reveal">
-        <div class="flex items-center justify-between font-mono text-[11px] tracking-[0.12em] uppercase text-obsidianMuted">
+      <div class="px-6 sm:px-10 lg:px-14 py-14 border-b border-obsidianLine space-y-3 reveal">
+        <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-obsidianMuted">
           <span class="text-cobalt font-semibold">OUTRO</span>
           <span class="tabular-nums">11:08</span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-bold tracking-[-0.04em] text-obsidianInk">
-          Next Stage: <span class="font-serif italic font-normal">MORE VISION</span>
+        <h2 class="t-section-title font-bold tracking-[-0.04em] text-obsidianInk">
+          Outro / Next Stage: <span class="font-serif italic font-normal">MORE VISION</span>
         </h2>
-        <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-obsidianMuted border-t border-obsidianLine pt-3">
-          <span><strong class="font-mono text-[11px] text-obsidianInk mr-1.5">장르</strong>Vision & Execution</span>
-          <span><strong class="font-mono text-[11px] text-obsidianInk mr-1.5">상태</strong>Ready to Play</span>
-          <span><strong class="font-mono text-[11px] text-obsidianInk mr-1.5">발매일</strong>Coming Soon</span>
+        <div class="flex flex-wrap gap-x-6 gap-y-1.5 t-track-meta text-obsidianMuted border-t border-obsidianLine pt-3">
+          <span><strong class="font-mono text-obsidianInk mr-1.5">장르</strong>Vision & Execution</span>
+          <span><strong class="font-mono text-obsidianInk mr-1.5">상태</strong>Ready to Play</span>
+          <span><strong class="font-mono text-obsidianInk mr-1.5">발매일</strong>Coming Soon</span>
         </div>
       </div>
 
       <div class="px-6 sm:px-10 lg:px-14 py-14 border-b border-obsidianLine grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
-        <div class="lg:col-span-8 space-y-5 text-base sm:text-lg text-[#D4D4D8] leading-relaxed">
+        <div class="lg:col-span-8 space-y-6 text-base sm:text-lg text-[#D4D4D8] leading-relaxed">
           <p>
-            지금까지 혼자 기획하고 부딪히며 팬덤의 언어를 익혀왔다면, 이제는 <strong class="text-white">MORE VISION</strong>의 팀원으로서 아티스트와 전 세계 팬들이 가장 가깝게 호흡하는 순간을 함께 만들고 싶습니다.
+            지금까지 혼자 기획하고 부딪히며 팬덤의 언어를 익혀왔다면 이제는 <strong class="text-white">MORE VISION</strong>의 팀원으로서 아티스트와 전 세계 팬들이 가장 가깝게 호흡하는 순간을 함께 만들고 싶습니다.
           </p>
           <p>
-            트렌드를 빠르게 읽고 콘텐츠로 구현하는 <strong class="text-white">기획력</strong>, 유관부서와 일정을 꼼꼼히 조율하는 <strong class="text-white">협업 태도</strong>, 그리고 현장의 변수 앞에서도 침착하게 움직이는 <strong class="text-white">실행력</strong>까지. 아티스트의 매력이 국내외 팬덤에게 온전히 닿을 수 있도록, 보이지 않는 운영의 디테일부터 눈에 보이는 콘텐츠의 완성도까지 책임지는 팬마케팅 담당자가 되겠습니다.
+            트렌드를 빠르게 읽고 콘텐츠로 구현하는 <strong class="text-white">기획력</strong>, 유관부서와 일정을 꼼꼼히 조율하는 <strong class="text-white">협업 태도</strong>, 그리고 돌발 상황에서도 침착하게 움직이는 <strong class="text-white">현장 대응력</strong>으로 보이지 않는 운영의 디테일부터 눈에 보이는 콘텐츠의 완성도까지 책임지는 팬마케팅 담당자가 되겠습니다.
           </p>
-          <p class="text-sm font-mono text-obsidianMuted pt-2">긴 트랙을 끝까지 들어주셔서 감사합니다.</p>
         </div>
       </div>
 
-      <!-- Contact Row (EMAIL, INSTAGRAM, GITHUB ONLY — NO SIMULATOR LIVE) -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-obsidianLine divide-y sm:divide-y-0 sm:divide-x divide-obsidianLine font-mono text-xs tracking-[0.12em] uppercase">
-        <button onclick="copyEmail()" class="py-5 px-6 sm:px-10 lg:px-14 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
+      <!-- Contact Links: Email / Instagram / GitHub (NO SIMULATOR LIVE) -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-obsidianLine divide-y sm:divide-y-0 sm:divide-x divide-obsidianLine font-mono t-btn tracking-[0.12em] uppercase">
+        <button onclick="copyEmail()" type="button" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
           <span>EMAIL</span><span>↗</span>
         </button>
-        <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 lg:px-14 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
+        <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
           <span>INSTAGRAM</span><span>↗</span>
         </a>
-        <a href="#GITHUB_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 lg:px-14 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
+        <a href="#GITHUB_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
           <span>GITHUB</span><span>↗</span>
         </a>
       </div>
 
-      <div class="px-6 sm:px-10 lg:px-14 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-[10px] tracking-[0.12em] uppercase text-obsidianMuted">
+      <div class="px-6 sm:px-10 lg:px-14 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono t-caption tracking-[0.12em] uppercase text-obsidianMuted">
         <span>© 2026 LEE YOONJI — MORE VISION FAN MARKETING PORTFOLIO</span>
         <a href="#hero" class="hover:text-obsidianInk transition-colors">BACK TO TOP ↑</a>
       </div>
@@ -1458,12 +1756,14 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: SCROLL TIMECODE, REVEAL & CLIPBOARD
+       JAVASCRIPT: SCROLL TIMECODE, SMOOTH JUMP, REVEAL & CAROUSELS
        ========================================================= -->
   <script>
-    const TOTAL_SEC = 668; // 11:08
+    // 1. Scroll-Synced 2px Cobalt Progress Bar & Live Timecode (00:00 -> 11:08 = 668s)
+    const TOTAL_SEC = 668;
     const scrubberFill = document.getElementById('scrubber-fill');
     const liveTimecode = document.getElementById('live-timecode');
+    const liveTimecodeMobile = document.getElementById('live-timecode-mobile');
     const topNowPlaying = document.getElementById('top-now-playing');
     const trackedSections = document.querySelectorAll('[data-track-label]');
 
@@ -1478,25 +1778,33 @@
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
 
-      scrubberFill.style.width = `${ratio * 100}%`;
-      liveTimecode.textContent = formatMMSS(ratio * TOTAL_SEC);
+      if (scrubberFill) scrubberFill.style.width = `${ratio * 100}%`;
+      const formatted = formatMMSS(ratio * TOTAL_SEC);
+      if (liveTimecode) liveTimecode.textContent = formatted;
+      if (liveTimecodeMobile) liveTimecodeMobile.textContent = formatted;
 
       trackedSections.forEach((sec) => {
         const rect = sec.getBoundingClientRect();
         if (rect.top <= window.innerHeight * 0.35 && rect.bottom >= 80) {
-          topNowPlaying.textContent = sec.dataset.trackLabel;
+          if (topNowPlaying) topNowPlaying.textContent = sec.dataset.trackLabel;
         }
       });
     }, { passive: true });
 
-    document.getElementById('scrubber-track').addEventListener('click', (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
-      const ratio = (e.clientX - rect.left) / rect.width;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      window.scrollTo({ top: ratio * maxScroll, behavior: 'smooth' });
+    // 2. Reliable Smooth Scroll for TRACKLIST [08] & All Internal Anchor Links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
     });
 
-    // Subtle Reveal on Scroll
+    // 3. Subtle Editorial IntersectionObserver Reveal
     const revealObs = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1504,11 +1812,70 @@
           revealObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
-
+    }, { threshold: 0.06 });
     document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
 
-    // Copy Email (본인 이메일로 수정하세요)
+    // 4. Independent Multi-Image Carousels (Auto-adapts to any number of slides + touch swipe)
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+      const track = carousel.querySelector('.carousel-track');
+      const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
+      const prevBtns = carousel.querySelectorAll('[data-prev]');
+      const nextBtns = carousel.querySelectorAll('[data-next]');
+      const captionDisplay = carousel.querySelector('[data-caption-display]');
+      const counterDisplay = carousel.querySelector('[data-counter]');
+      const dotsContainer = carousel.querySelector('[data-dots]');
+      const viewport = carousel.querySelector('.carousel-viewport');
+
+      const total = slides.length;
+      if (total === 0) return;
+
+      let current = 0;
+
+      // Build clickable hairline indicator bars dynamically
+      dotsContainer.innerHTML = '';
+      const dots = slides.map((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'carousel-dot' + (idx === 0 ? ' is-active' : '');
+        btn.setAttribute('aria-label', `슬라이드 ${idx + 1}`);
+        btn.addEventListener('click', () => goTo(idx));
+        dotsContainer.appendChild(btn);
+        return btn;
+      });
+
+      function goTo(index) {
+        current = (index + total) % total; // Wrap around smoothly
+        track.style.transform = `translateX(-${current * 100}%)`;
+        const caption = slides[current].dataset.caption || `SLIDE ${String(current + 1).padStart(2, '0')}`;
+        if (captionDisplay) captionDisplay.textContent = caption;
+        if (counterDisplay) {
+          counterDisplay.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        }
+        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === current));
+      }
+
+      prevBtns.forEach((btn) => btn.addEventListener('click', () => goTo(current - 1)));
+      nextBtns.forEach((btn) => btn.addEventListener('click', () => goTo(current + 1)));
+
+      // Mobile Touch Swipe Support
+      let touchStartX = 0;
+      let touchEndX = 0;
+      viewport.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 40) {
+          if (diff > 0) goTo(current + 1);
+          else goTo(current - 1);
+        }
+      }, { passive: true });
+
+      goTo(0);
+    });
+
+    // 5. Copy Email Helper (본인 이메일로 교체하세요)
     let toastTimer = null;
     function showToast(msg) {
       const t = document.getElementById('toast');
