@@ -426,18 +426,6 @@
     .hero-tile:hover .hero-tile-bg {
       transform: scale(1.05);
     }
-    .hero-tile:has(.hero-tile-bg)::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(13, 13, 15, 0.48) 0%, rgba(13, 13, 15, 0.14) 45%, rgba(13, 13, 15, 0.78) 100%);
-      transition: background 0.25s ease;
-    }
-    .hero-tile:has(.hero-tile-bg):hover::after {
-      background: linear-gradient(180deg, rgba(13, 13, 15, 0.35) 0%, rgba(13, 13, 15, 0.12) 45%, rgba(26, 75, 255, 0.68) 100%);
-    }
     .hero-tile:has(.hero-tile-bg) .tile-layer {
       color: #FFFFFF;
     }
@@ -551,56 +539,27 @@
              각 칸의 <img> 주석을 풀고 src="이미지경로"를 넣으면 배경 이미지가 자동 적용됩니다 -->
         <div class="lg:col-span-6 grid grid-cols-3 border-collapse">
           <!-- 01 -->
-          <a href="https://ibb.co/4RrhHJLW" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <<img src="https://i.ibb.co/HT85jXy7/Kakao-Talk-20261219-161854162-26.jpg" alt="엔시티위시 팬미팅 가상 프로모션" class="hero-tile-bg" />
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>01</span><span class="text-cobalt font-semibold">X 실시간트렌드 1-3위</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">PROMOTION</div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시 팬미팅<br />가상 프로모션</div>
-            </div>
+          <a href="#t2-p1" class="hero-tile aspect-square border-r border-b border-hairline block">
+            <img src="https://i.ibb.co/HT85jXy7/Kakao-Talk-20261219-161854162-26.jpg" alt="엔시티위시 팬미팅 가상 프로모션" class="hero-tile-bg" />
           </a>
 
           <!-- 02 -->
-          <a href="#t2-p2" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_02_이미지_경로.jpg" alt="5세대 남돌 ver 미니홈피 구현" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>02</span><span>HIGH CUT</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">대형 매거진 소개</div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">5세대 남돌 ver<br />미니홈피 구현</div>
-            </div>
+          <a href="#t2-p2" class="hero-tile aspect-square border-r border-b border-hairline block">
+            <img src="여기에_02_이미지_경로.jpg" alt="5세대 남돌 ver 미니홈피 구현" class="hero-tile-bg" />
           </a>
 
           <!-- 03 -->
-          <a href="#t2-p3" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_03_이미지_경로.jpg" alt="역 영통 팬싸 시뮬레이터" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>03</span><span class="text-cobalt font-semibold">바이럴 트윗 조회수 405만</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">INTERACTIVE</div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">역(逆) 영통 팬싸<br />시뮬레이터</div>
-            </div>
+          <a href="#t2-p3" class="hero-tile aspect-square border-b border-hairline block">
+            <img src="여기에_03_이미지_경로.jpg" alt="역 영통 팬싸 시뮬레이터" class="hero-tile-bg" />
           </a>
 
           <!-- 04 -->
-          <a href="#track-03" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_04_이미지_경로.jpg" alt="FAN:LOG 팬 인터뷰&아카이빙" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>04</span><span>사연 약 2,000건 수집</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">COMMUNITY</div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">FAN:LOG<br />팬 인터뷰&아카이빙</div>
-            </div>
+          <a href="#track-03" class="hero-tile aspect-square border-r border-b border-hairline block">
+            <img src="여기에_04_이미지_경로.jpg" alt="FAN:LOG 팬 인터뷰&아카이빙" class="hero-tile-bg" />
           </a>
 
-          <!-- 05: Center Dark Obsidian Tile -->
+          <!-- 05: Center Dark Obsidian Tile (MORE VISION 유지) -->
           <div class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-obsidianLine bg-obsidian text-obsidianInk flex flex-col justify-between">
-            <!-- <img src="여기에_05_이미지_경로.jpg" alt="MORE VISION" class="hero-tile-bg" /> -->
             <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-obsidianMuted">
               <span>CAT.05</span><span>MV</span>
             </div>
@@ -613,55 +572,25 @@
           </div>
 
           <!-- 06 -->
-          <a href="#t2-p4" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_06_이미지_경로.jpg" alt="엔시티위시 가상 MD 기획" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>06</span><span>조회수 36만</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">IP MD</div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시<br />가상 MD 기획</div>
-            </div>
+          <a href="#t2-p4" class="hero-tile aspect-square border-b border-hairline block">
+            <img src="여기에_06_이미지_경로.jpg" alt="엔시티위시 가상 MD 기획" class="hero-tile-bg" />
           </a>
 
           <!-- 07 -->
-          <a href="#t2-p5" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_07_이미지_경로.jpg" alt="듀오링고 × K-POP 콜라보 기획" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>07</span><span>조회수 53만</span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">듀오링고 × K-POP<br />콜라보 기획</div>
-            </div>
+          <a href="#t2-p5" class="hero-tile aspect-square border-r border-hairline block">
+            <img src="여기에_07_이미지_경로.jpg" alt="듀오링고 × K-POP 콜라보 기획" class="hero-tile-bg" />
           </a>
 
           <!-- 08 -->
-          <a href="#track-04" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
-            <!-- <img src="여기에_08_이미지_경로.jpg" alt="트렌드&밈 활용 콘텐츠 제작" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>08</span><span> </span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">트렌드&밈 활용<br />콘텐츠 제작</div>
-            </div>
+          <a href="#track-04" class="hero-tile aspect-square border-r border-hairline block">
+            <img src="여기에_08_이미지_경로.jpg" alt="트렌드&밈 활용 콘텐츠 제작" class="hero-tile-bg" />
           </a>
 
           <!-- 09 -->
-          <a href="#track-01" class="hero-tile aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <!-- <img src="여기에_09_이미지_경로.jpg" alt="K-POP&트렌드 카드뉴스 제작" class="hero-tile-bg" /> -->
-            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
-              <span>09</span><span> </span>
-            </div>
-            <div class="tile-layer relative z-10">
-              <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
-              <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">K-POP&트렌드<br />카드뉴스 제작<br /></div>
-            </div>
+          <a href="#track-01" class="hero-tile aspect-square block">
+            <img src="여기에_09_이미지_경로.jpg" alt="K-POP&트렌드 카드뉴스 제작" class="hero-tile-bg" />
           </a>
         </div>
-      </div>
-    </section>
 
     <!-- =========================================================
          C. VERTICAL FULL TRACKLIST (RIGHT ABOVE 00 / LINER NOTES)
