@@ -211,7 +211,7 @@
 
     /* =========================================================
        MULTI-IMAGE EDITORIAL CAROUSEL (.editorial-carousel)
-       TRACK 02의 5개 프로젝트 우측 슬라이드 컴포넌트
+       TRACK 02 & TRACK 03 우측 슬라이드 컴포넌트
        ========================================================= */
     .editorial-carousel {
       border: 1px solid var(--obsidian-line);
@@ -336,6 +336,49 @@
       color: #FFFFFF;
     }
 
+    /* 라이트 섹션용 슬라이드 테마 (TRACK 03) */
+    .editorial-carousel.is-light {
+      border-color: var(--hairline);
+      background-color: #EBEBE6;
+    }
+    .editorial-carousel.is-light .carousel-viewport,
+    .editorial-carousel.is-light .carousel-slide,
+    .editorial-carousel.is-light .carousel-slide img {
+      background-color: #EBEBE6;
+    }
+    .editorial-carousel.is-light .carousel-edge-btn {
+      background-color: rgba(246, 246, 243, 0.88);
+      border-color: var(--hairline);
+      color: var(--ink);
+    }
+    .editorial-carousel.is-light .carousel-edge-btn:hover {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+    .editorial-carousel.is-light .carousel-controls {
+      border-top-color: var(--hairline);
+      background-color: var(--paper);
+    }
+    .editorial-carousel.is-light .carousel-dot {
+      background-color: #D4D4CE;
+    }
+    .editorial-carousel.is-light .carousel-dot:hover {
+      background-color: #9A9A94;
+    }
+    .editorial-carousel.is-light .carousel-dot.is-active {
+      background-color: var(--cobalt);
+    }
+    .editorial-carousel.is-light .carousel-bar-btn {
+      border-color: var(--hairline);
+      color: var(--ink);
+    }
+    .editorial-carousel.is-light .carousel-bar-btn:hover {
+      background-color: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #FFFFFF;
+    }
+
     /* Tracklist Row Hover */
     .track-row {
       position: relative;
@@ -359,8 +402,10 @@
       background-color: #EFEFEA;
     }
 
-    /* Hero 3x3 Grid Tile Hover */
+    /* Hero 3x3 Grid Tile Hover + Background Image Support */
     .hero-tile {
+      position: relative;
+      overflow: hidden;
       transition: background-color 0.2s ease;
     }
     .hero-tile:hover {
@@ -368,6 +413,43 @@
     }
     .hero-tile:hover .tile-title {
       color: var(--cobalt);
+    }
+    .hero-tile-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hero-tile:hover .hero-tile-bg {
+      transform: scale(1.05);
+    }
+    .hero-tile:has(.hero-tile-bg)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(13, 13, 15, 0.48) 0%, rgba(13, 13, 15, 0.14) 45%, rgba(13, 13, 15, 0.78) 100%);
+      transition: background 0.25s ease;
+    }
+    .hero-tile:has(.hero-tile-bg):hover::after {
+      background: linear-gradient(180deg, rgba(13, 13, 15, 0.35) 0%, rgba(13, 13, 15, 0.12) 45%, rgba(26, 75, 255, 0.68) 100%);
+    }
+    .hero-tile:has(.hero-tile-bg) .tile-layer {
+      color: #FFFFFF;
+    }
+    .hero-tile:has(.hero-tile-bg) .text-muted {
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .hero-tile:has(.hero-tile-bg) .text-ink,
+    .hero-tile:has(.hero-tile-bg) .tile-title {
+      color: #FFFFFF;
+    }
+    .hero-tile:has(.hero-tile-bg) .text-cobalt {
+      color: #A8C5FF;
     }
 
     /* Archive Card Hover */
@@ -465,14 +547,16 @@
           <div class="border-t border-hairline pt-4"></div>
         </div>
 
-        <!-- Right Column: 3x3 Archive Grid (9 Square Tiles) -->
+        <!-- Right Column: 3x3 Archive Grid (9 Square Tiles)
+             각 칸의 <img> 주석을 풀고 src="이미지경로"를 넣으면 배경 이미지가 자동 적용됩니다 -->
         <div class="lg:col-span-6 grid grid-cols-3 border-collapse">
           <!-- 01 -->
           <a href="https://ibb.co/4RrhHJLW" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_01_이미지_경로.jpg" alt="엔시티위시 팬미팅 가상 프로모션" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>01</span><span class="text-cobalt font-semibold">X 실시간트렌드 1-3위</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">PROMOTION</div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시 팬미팅<br />가상 프로모션</div>
             </div>
@@ -480,10 +564,11 @@
 
           <!-- 02 -->
           <a href="#t2-p2" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_02_이미지_경로.jpg" alt="5세대 남돌 ver 미니홈피 구현" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>02</span><span>HIGH CUT</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">대형 매거진 소개</div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">5세대 남돌 ver<br />미니홈피 구현</div>
             </div>
@@ -491,10 +576,11 @@
 
           <!-- 03 -->
           <a href="#t2-p3" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_03_이미지_경로.jpg" alt="역 영통 팬싸 시뮬레이터" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>03</span><span class="text-cobalt font-semibold">바이럴 트윗 조회수 405만</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">INTERACTIVE</div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">역(逆) 영통 팬싸<br />시뮬레이터</div>
             </div>
@@ -502,34 +588,37 @@
 
           <!-- 04 -->
           <a href="#track-03" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_04_이미지_경로.jpg" alt="FAN:LOG 팬 인터뷰&아카이빙" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>04</span><span>사연 약 2,000건 수집</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">COMMUNITY</div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">FAN:LOG<br />팬 인터뷰&아카이빙</div>
             </div>
           </a>
 
           <!-- 05: Center Dark Obsidian Tile -->
-          <div class="aspect-square p-3.5 sm:p-5 border-r border-b border-obsidianLine bg-obsidian text-obsidianInk flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-obsidianMuted">
+          <div class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-b border-obsidianLine bg-obsidian text-obsidianInk flex flex-col justify-between">
+            <!-- <img src="여기에_05_이미지_경로.jpg" alt="MORE VISION" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-obsidianMuted">
               <span>CAT.05</span><span>MV</span>
             </div>
-            <div class="text-center font-bold tracking-[0.14em] text-base sm:text-xl leading-tight">
+            <div class="tile-layer relative z-10 text-center font-bold tracking-[0.14em] text-base sm:text-xl leading-tight">
               MORE<br />VISION
             </div>
-            <div class="text-center font-mono t-grid-num tracking-[0.12em] uppercase text-obsidianMuted">
+            <div class="tile-layer relative z-10 text-center font-mono t-grid-num tracking-[0.12em] uppercase text-obsidianMuted">
               FAN MARKETING
             </div>
           </div>
 
           <!-- 06 -->
           <a href="#t2-p4" class="hero-tile aspect-square p-3.5 sm:p-5 border-b border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_06_이미지_경로.jpg" alt="엔시티위시 가상 MD 기획" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>06</span><span>조회수 36만</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted">IP MD</div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">엔시티위시<br />가상 MD 기획</div>
             </div>
@@ -537,10 +626,11 @@
 
           <!-- 07 -->
           <a href="#t2-p5" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_07_이미지_경로.jpg" alt="듀오링고 × K-POP 콜라보 기획" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>07</span><span>조회수 53만</span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">듀오링고 × K-POP<br />콜라보 기획</div>
             </div>
@@ -548,10 +638,11 @@
 
           <!-- 08 -->
           <a href="#track-04" class="hero-tile aspect-square p-3.5 sm:p-5 border-r border-hairline flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_08_이미지_경로.jpg" alt="트렌드&밈 활용 콘텐츠 제작" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>08</span><span> </span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">트렌드&밈 활용<br />콘텐츠 제작</div>
             </div>
@@ -559,10 +650,11 @@
 
           <!-- 09 -->
           <a href="#track-01" class="hero-tile aspect-square p-3.5 sm:p-5 flex flex-col justify-between">
-            <div class="flex items-center justify-between font-mono t-grid-num text-muted">
+            <!-- <img src="여기에_09_이미지_경로.jpg" alt="K-POP&트렌드 카드뉴스 제작" class="hero-tile-bg" /> -->
+            <div class="tile-layer relative z-10 flex items-center justify-between font-mono t-grid-num text-muted">
               <span>09</span><span> </span>
             </div>
-            <div>
+            <div class="tile-layer relative z-10">
               <div class="font-mono t-grid-cat tracking-[0.08em] uppercase text-muted"> </div>
               <div class="tile-title t-grid-title font-bold text-ink leading-snug mt-0.5 transition-colors">K-POP&트렌드<br />카드뉴스 제작<br /></div>
             </div>
@@ -657,7 +749,7 @@
             <!-- Portrait Box: 내부에 <img src="프로필사진.jpg" alt="이윤지" /> 를 넣으면 LYJ 플레이스홀더가 자동 숨김 -->
             <div class="portrait-slot border border-ink bg-paper aspect-[3/4] max-w-[260px] p-4 flex flex-col justify-between">
               <div class="portrait-placeholder flex items-center justify-between font-mono text-[10px] tracking-[0.12em] uppercase text-muted">
-                <span> /span>
+                <span> </span>
                 <span> </span>
               </div>
               <div class="portrait-placeholder text-center my-auto">
@@ -1269,7 +1361,7 @@
               <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">기획 의도</div>
               <ul class="space-y-1">
                 <li>— NCT WISH는 사진 꾸미기·메이크업·굿즈 수집 등 자기표현형 소비 중점의 여성 팬들이 많다는 점에 주목</li>
-                <li>— 틴트는 일상에서 가장 자주 사용되는 뷰티 아이템으로, 팬이 IP를 일상에 자연스럽게 녹여낼 수 있는 매개체라고 판단</li>
+                <li>— 틴트는 일상에서 가장 자주 사용되는 뷰티 아이템으로, 팬이 IP를 일상에 자연스럽게 녹여낼 수 있는 매개체라고 판단</li>
                 <li>— 그룹의 심볼인 ‘별’과 ‘소원’을 모티브로 한 글로시 틴트 MD 기획</li>
               </ul>
             </div>
@@ -1277,7 +1369,7 @@
               <div class="font-mono t-label tracking-[0.12em] uppercase text-cobalt mb-1">과정</div>
               <ul class="space-y-1">
                 <li>— 아티스트 세계관과 컨셉에 맞춘 스토리텔링 및 디자인</li>
-                <li>`　“입술 위에 내려앉은 소원의 별가루. 6가지 색을 모두 모으면 마지막 소원이 완성될 거야!”`</li>
+                <li>` “입술 위에 내려앉은 소원의 별가루. 6가지 색을 모두 모으면 마지막 소원이 완성될 거야!”`</li>
                 <li>— 퍼스널컬러를 고르게 반영해 멤버별 6가지 컬러 구성</li>
                 <li>— 컬러별 네이밍 및 카피라이팅 문구 직접 기획</li>
                 <li>— AI를 활용한 가상 제품 이미지 생성 후 색감 보정</li>
@@ -1481,7 +1573,7 @@
                 <li>— 최애와 덕질 관련 질문으로 구성된 구글폼 설문 제작</li>
                 <li>ex) 덕질 후 생긴 의외의 능력, 최애가 국어사전에 등재된다면, 지구 멸망 전 최애에게 한 마디</li>
                 <li>— 구글폼 응답을 스프레드시트와 연동하여 데이터 수집</li>
-                <li>— 아티스트별로 응답 분류,  진행 상황을 단계별로 시각화  → 다수 참여자와의 컨택 효율화</li>
+                <li>— 아티스트별로 응답 분류, 진행 상황을 단계별로 시각화 → 다수 참여자와의 컨택 효율화</li>
                 <li>— 선정된 사연을 큐레이션하여 인스타그램 카드뉴스 시리즈로 발행</li>
               </ul>
             </div>
@@ -1492,21 +1584,52 @@
           </div>
         </div>
 
+        <!-- Right Column: Multi-Image Editorial Carousel (Light Theme) + Action Button -->
         <div class="lg:col-span-6 p-6 sm:p-10 lg:p-14 flex flex-col justify-between space-y-5">
-          <div class="space-y-3">
-            <div class="img-slot aspect-[4/3] w-full text-muted">
-              <span class="slot-mark slot-mark-tl"></span><span class="slot-mark slot-mark-tr"></span><span class="slot-mark slot-mark-bl"></span><span class="slot-mark slot-mark-br"></span>
-              <div class="slot-guide text-center px-4">
-                <div class="font-mono text-xs text-ink">IMAGE SLOT — FAN:LOG SHOWCASE</div>
-                <div class="font-mono text-[10px] text-muted mt-1">팬로그 카드뉴스 대표 이미지 (4:3)</div>
+          <!-- 슬라이드 추가 방법: .carousel-slide 블록을 복사해서 붙여넣으면 개수(01/04 등)와 인디케이터가 자동 반영됩니다 -->
+          <div class="editorial-carousel is-light" data-carousel>
+            <div class="carousel-viewport">
+              <div class="carousel-track">
+                <!-- Slide 01 -->
+                <div class="carousel-slide" data-caption="SLIDE 01 — 팬로그 카드뉴스 대표 이미지">
+                  <span class="slot-mark slot-mark-tl text-muted"></span><span class="slot-mark slot-mark-tr text-muted"></span><span class="slot-mark slot-mark-bl text-muted"></span><span class="slot-mark slot-mark-br text-muted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="팬로그 카드뉴스 대표 이미지" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-ink">IMAGE SLOT 01</div>
+                    <div class="font-mono text-[11px] text-muted mt-1">팬로그 카드뉴스 대표 이미지 (4:3)</div>
+                  </div>
+                </div>
+                <!-- Slide 02 -->
+                <div class="carousel-slide" data-caption="SLIDE 02 — 팬 피드백 / DM 캡처">
+                  <span class="slot-mark slot-mark-tl text-muted"></span><span class="slot-mark slot-mark-tr text-muted"></span><span class="slot-mark slot-mark-bl text-muted"></span><span class="slot-mark slot-mark-br text-muted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="팬 피드백 및 DM 캡처" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-ink">IMAGE SLOT 02</div>
+                    <div class="font-mono text-[11px] text-muted mt-1">팬 피드백 / DM 캡처</div>
+                  </div>
+                </div>
+                <!-- Slide 03 -->
+                <div class="carousel-slide" data-caption="SLIDE 03 — 스프레드시트 관리 / 아티스트 반응">
+                  <span class="slot-mark slot-mark-tl text-muted"></span><span class="slot-mark slot-mark-tr text-muted"></span><span class="slot-mark slot-mark-bl text-muted"></span><span class="slot-mark slot-mark-br text-muted"></span>
+                  <!-- <img src="여기에_이미지_경로.jpg" alt="스프레드시트 및 아티스트 반응" /> -->
+                  <div class="slot-guide text-center px-6">
+                    <div class="font-mono text-xs text-ink">IMAGE SLOT 03</div>
+                    <div class="font-mono text-[11px] text-muted mt-1">스프레드시트 / 아티스트 반응</div>
+                  </div>
+                </div>
               </div>
+              <button type="button" class="carousel-edge-btn carousel-edge-prev" data-prev aria-label="이전 이미지">&lt;</button>
+              <button type="button" class="carousel-edge-btn carousel-edge-next" data-next aria-label="다음 이미지">&gt;</button>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="img-slot aspect-[4/3] w-full text-muted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 01</div><div class="font-mono text-[9px] text-muted mt-0.5">팬 피드백 / DM 캡처</div></div>
-              </div>
-              <div class="img-slot aspect-[4/3] w-full text-muted">
-                <div class="slot-guide text-center px-3"><div class="font-mono text-[10px] text-ink">SUB IMAGE 02</div><div class="font-mono text-[9px] text-muted mt-0.5">스프레드시트 / 아티스트 반응</div></div>
+            <div class="carousel-controls">
+              <div class="font-mono t-caption text-muted truncate" data-caption-display>SLIDE 01 — 팬로그 카드뉴스 대표 이미지</div>
+              <div class="flex items-center gap-4 ml-auto">
+                <div class="carousel-dots" data-dots></div>
+                <div class="font-mono t-caption text-ink tabular-nums" data-counter>01 / 03</div>
+                <div class="flex items-center gap-1">
+                  <button type="button" class="carousel-bar-btn" data-prev aria-label="이전">&lt;</button>
+                  <button type="button" class="carousel-bar-btn" data-next aria-label="다음">&gt;</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1731,176 +1854,4 @@
 
       <!-- Contact Links: Email / Instagram / GitHub (NO SIMULATOR LIVE) -->
       <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-obsidianLine divide-y sm:divide-y-0 sm:divide-x divide-obsidianLine font-mono t-btn tracking-[0.12em] uppercase">
-        <button onclick="copyEmail()" type="button" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
-          <span>EMAIL</span><span>↗</span>
-        </button>
-        <a href="#INSTAGRAM_CHANNEL_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
-          <span>INSTAGRAM</span><span>↗</span>
-        </a>
-        <a href="#GITHUB_URL" target="_blank" rel="noopener noreferrer" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-colors flex items-center justify-between">
-          <span>GITHUB</span><span>↗</span>
-        </a>
-      </div>
-
-      <div class="px-6 sm:px-10 lg:px-14 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono t-caption tracking-[0.12em] uppercase text-obsidianMuted">
-        <span>© 2026 LEE YOONJI — MORE VISION FAN MARKETING PORTFOLIO</span>
-        <a href="#hero" class="hover:text-obsidianInk transition-colors">BACK TO TOP ↑</a>
-      </div>
-    </footer>
-
-  </main>
-
-  <!-- Minimal Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 px-5 py-3 bg-ink text-paper border border-obsidianLine font-mono text-xs opacity-0 pointer-events-none transition-opacity duration-200">
-    NOTIFICATION
-  </div>
-
-  <!-- =========================================================
-       JAVASCRIPT: SCROLL TIMECODE, SMOOTH JUMP, REVEAL & CAROUSELS
-       ========================================================= -->
-  <script>
-    // 1. Scroll-Synced 2px Cobalt Progress Bar & Live Timecode (00:00 -> 11:08 = 668s)
-    const TOTAL_SEC = 668;
-    const scrubberFill = document.getElementById('scrubber-fill');
-    const liveTimecode = document.getElementById('live-timecode');
-    const liveTimecodeMobile = document.getElementById('live-timecode-mobile');
-    const topNowPlaying = document.getElementById('top-now-playing');
-    const trackedSections = document.querySelectorAll('[data-track-label]');
-
-    function formatMMSS(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
-
-      if (scrubberFill) scrubberFill.style.width = `${ratio * 100}%`;
-      const formatted = formatMMSS(ratio * TOTAL_SEC);
-      if (liveTimecode) liveTimecode.textContent = formatted;
-      if (liveTimecodeMobile) liveTimecodeMobile.textContent = formatted;
-
-      trackedSections.forEach((sec) => {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.35 && rect.bottom >= 80) {
-          if (topNowPlaying) topNowPlaying.textContent = sec.dataset.trackLabel;
-        }
-      });
-    }, { passive: true });
-
-    // 2. Reliable Smooth Scroll for TRACKLIST [08] & All Internal Anchor Links
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener('click', (e) => {
-        const href = anchor.getAttribute('href');
-        if (!href || href === '#') return;
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    });
-
-    // 3. Subtle Editorial IntersectionObserver Reveal
-    const revealObs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.06 });
-    document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
-
-    // 4. Independent Multi-Image Carousels (Auto-adapts to any number of slides + touch swipe)
-    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
-      const track = carousel.querySelector('.carousel-track');
-      const slides = Array.from(carousel.querySelectorAll('.carousel-slide'));
-      const prevBtns = carousel.querySelectorAll('[data-prev]');
-      const nextBtns = carousel.querySelectorAll('[data-next]');
-      const captionDisplay = carousel.querySelector('[data-caption-display]');
-      const counterDisplay = carousel.querySelector('[data-counter]');
-      const dotsContainer = carousel.querySelector('[data-dots]');
-      const viewport = carousel.querySelector('.carousel-viewport');
-
-      const total = slides.length;
-      if (total === 0) return;
-
-      let current = 0;
-
-      // Build clickable hairline indicator bars dynamically
-      dotsContainer.innerHTML = '';
-      const dots = slides.map((_, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'carousel-dot' + (idx === 0 ? ' is-active' : '');
-        btn.setAttribute('aria-label', `슬라이드 ${idx + 1}`);
-        btn.addEventListener('click', () => goTo(idx));
-        dotsContainer.appendChild(btn);
-        return btn;
-      });
-
-      function goTo(index) {
-        current = (index + total) % total; // Wrap around smoothly
-        track.style.transform = `translateX(-${current * 100}%)`;
-        const caption = slides[current].dataset.caption || `SLIDE ${String(current + 1).padStart(2, '0')}`;
-        if (captionDisplay) captionDisplay.textContent = caption;
-        if (counterDisplay) {
-          counterDisplay.textContent = `${String(current + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
-        }
-        dots.forEach((d, idx) => d.classList.toggle('is-active', idx === current));
-      }
-
-      prevBtns.forEach((btn) => btn.addEventListener('click', () => goTo(current - 1)));
-      nextBtns.forEach((btn) => btn.addEventListener('click', () => goTo(current + 1)));
-
-      // Mobile Touch Swipe Support
-      let touchStartX = 0;
-      let touchEndX = 0;
-      viewport.addEventListener('touchstart', (e) => {
-        touchStartX = e.changedTouches[0].screenX;
-      }, { passive: true });
-      viewport.addEventListener('touchend', (e) => {
-        touchEndX = e.changedTouches[0].screenX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 40) {
-          if (diff > 0) goTo(current + 1);
-          else goTo(current - 1);
-        }
-      }, { passive: true });
-
-      goTo(0);
-    });
-
-    // 5. Copy Email Helper (본인 이메일로 교체하세요)
-    let toastTimer = null;
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.remove('opacity-0', 'pointer-events-none');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        t.classList.add('opacity-0', 'pointer-events-none');
-      }, 2500);
-    }
-
-    function copyEmail() {
-      const email = 'yoonji.portfolio@email.com';
-      const ta = document.createElement('textarea');
-      ta.value = email;
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(`이메일이 복사되었습니다: ${email}`);
-      } catch (e) {
-        showToast('복사에 실패했습니다.');
-      }
-      document.body.removeChild(ta);
-    }
-  </script>
-</body>
-</html>
+        <button onclick="copyEmail()" type="button" class="py-5 px-6 sm:px-10 text-left hover:bg-cobalt hover:text-white transition-
