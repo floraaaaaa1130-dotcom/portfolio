@@ -73,16 +73,16 @@
       --fs-tracklist-sub: 13px;                     /* 세로 트랙리스트 부제 */
       --fs-section-title: clamp(28px, 3.2vw, 40px); /* 각 트랙 대제목 (01, 02, 03...) */
       --fs-project-title: clamp(22px, 2.2vw, 28px); /* Track 02 내부 5개 작업물 제목 */
-      --fs-track-meta: 12px;                        /* 제목 바로 아래 장르·크레딧·툴·역량 */
-      --fs-label: 11px;                             /* 소제목 라벨 (기획 의도, 과정, 성과 등) */
+      --fs-track-meta: 14px;                        /* 제목 바로 아래 장르·크레딧·툴·역량 */
+      --fs-label: 12px;                             /* 소제목 라벨 (기획 의도, 과정, 성과 등) */
 
       /* 3. 본문, 수치(KPI), 버튼, 캡션 */
       --fs-body: 14.5px;                            /* 일반 본문 텍스트 */
       --fs-body-sm: 13px;                           /* 보조 설명 텍스트 */
       --fs-kpi-num: clamp(28px, 3vw, 42px);         /* 큰 성과 숫자 (140만, 405만 등) */
-      --fs-kpi-label: 10px;                         /* 성과 숫자 위 라벨 */
+      --fs-kpi-label: 12px;                         /* 성과 숫자 위 라벨 */
       --fs-btn: 12px;                               /* 링크 이동 버튼 텍스트 */
-      --fs-caption: 11px;                           /* 슬라이드 하단 캡션 및 카운터 */
+      --fs-caption: 12px;                           /* 슬라이드 하단 캡션 및 카운터 */
     }
 
     * {
@@ -488,7 +488,7 @@
           <span id="live-timecode-mobile" class="text-cobalt font-semibold">00:00</span>/11:08
         </span>
         <a href="#tracklist" id="btn-tracklist-jump" class="nav-tracklist-btn font-mono t-topbar font-semibold tracking-[0.1em] uppercase px-3 py-1.5 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors cursor-pointer pointer-events-auto inline-block">
-          TRACKLIST [08]
+          TRACKLIST
         </a>
       </div>
     </div>
@@ -613,7 +613,7 @@
 
       <nav aria-label="Full Portfolio Tracklist" class="divide-y divide-hairline reveal">
         <a href="#liner-notes" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">00</span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold"> </span>
           <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Liner Notes</span>
           <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">Artist Profile & SKILLS</span>
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">01:00 →</span>
@@ -625,25 +625,25 @@
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">03:00 →</span>
         </a>
         <a href="#track-02" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">02</span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">01</span>
           <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">상상은 현실이 돼</span>
           <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">AI 활용 인터랙티브 콘텐츠 제작 및 확산</span>
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">04:30 →</span>
         </a>
         <a href="#track-03" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">03</span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">02</span>
           <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">우리의 마음은 닮아있다</span>
           <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">팬로그(FAN:L♡G) 인터뷰 및 아카이빙 프로젝트</span>
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">07:00 →</span>
         </a>
         <a href="#track-04" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">04</span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">03</span>
           <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">밈을 요리하는 법</span>
           <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">트렌드&밈 활용 릴스 · 피드 콘텐츠 제작</span>
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">08:30 →</span>
         </a>
         <a href="#track-05" class="track-row px-6 sm:px-10 lg:px-14 py-4 grid grid-cols-12 items-baseline gap-3">
-          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">05</span>
+          <span class="col-span-2 sm:col-span-1 font-mono t-label text-cobalt font-semibold">04</span>
           <span class="col-span-8 sm:col-span-4 t-tracklist-title font-bold text-ink">Chem¡stry</span>
           <span class="hidden sm:block sm:col-span-5 t-tracklist-sub text-muted">B2B 협업 · 글로벌 커뮤니케이션</span>
           <span class="col-span-2 font-mono t-label text-muted tabular-nums text-right">09:30 →</span>
@@ -672,7 +672,7 @@
         <div class="lg:col-span-4 p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between space-y-8">
           <div class="space-y-6">
             <div class="flex items-center justify-between font-mono t-label tracking-[0.12em] uppercase text-muted">
-              <span>00 / LINER NOTES</span>
+              <span>LINER NOTES</span>
               <span class="tabular-nums">01:00</span>
             </div>
 
